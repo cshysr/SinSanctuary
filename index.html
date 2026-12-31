@@ -210,225 +210,6 @@
       border-color: var(--star-rim, #c8a86b) !important;
     }
   </style>
-
-  <!-- ═══ ELDEN ENHANCEMENT LAYER : 황금률의 빛 · 축복의 입자 · 룬 아크 ═══ -->
-  <style id="elden-enhancement">
-    :root{
-      --gold-100:#f7ecd2; --gold-200:#ecd9ac; --gold-300:#dcc08a; --gold-400:#c8a86b;
-      --gold-500:#a6864b; --gold-600:#8c6d3f; --gold-deep:#4a381e;
-      --obsidian:#050507; --crimson:#9e2a3b;
-      --ease-signature:cubic-bezier(0.22,1,0.36,1);
-    }
-    html{scroll-behavior:smooth}
-    body{
-      background:
-        radial-gradient(ellipse 90% 46% at 50% -6%, rgba(236,217,172,.16), rgba(200,168,107,.05) 46%, transparent 72%),
-        radial-gradient(ellipse 70% 40% at 50% 108%, rgba(107,29,41,.20), transparent 70%),
-        linear-gradient(180deg,#0a090e 0%,#050507 34%,#07060a 100%) !important;
-    }
-    /* 황금률에서 쏟아지는 빛줄기 + 비네팅 (콘텐츠 뒤) */
-    body::before{
-      content:""; position:fixed; inset:0; z-index:1; pointer-events:none;
-      background:
-        conic-gradient(from 180deg at 50% -18%,
-          transparent 0deg, rgba(236,217,172,.055) 7deg, transparent 14deg,
-          rgba(236,217,172,.04) 21deg, transparent 30deg,
-          rgba(236,217,172,.065) 38deg, transparent 46deg,
-          rgba(236,217,172,.04) 54deg, transparent 63deg,
-          rgba(236,217,172,.055) 70deg, transparent 78deg);
-      -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 42%,transparent 78%);
-              mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 42%,transparent 78%);
-      animation:erdtreeBreath 9s ease-in-out infinite;
-    }
-    /* 석재 그레인 + 가장자리 어둠 (콘텐츠 위, 아주 옅게) */
-    body::after{
-      content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.5;
-      background:
-        radial-gradient(ellipse 120% 90% at 50% 42%, transparent 58%, rgba(0,0,0,.55) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.85 0 0 0 0 0.72 0 0 0 0 0.45 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-    @keyframes erdtreeBreath{0%,100%{opacity:.72}50%{opacity:1}}
-
-    /* ── 헤더: 검은 금속판 + 이중 금선 ── */
-    header{
-      background:linear-gradient(180deg,rgba(20,17,26,.97),rgba(5,5,7,.96)) !important;
-      border-bottom:1px solid rgba(200,168,107,.55) !important;
-      box-shadow:0 1px 0 rgba(236,217,172,.14),0 14px 34px rgba(0,0,0,.8),0 0 44px rgba(200,168,107,.07) !important;
-    }
-    header button{min-height:44px}
-    .nav-tab{position:relative;transition:color .25s var(--ease-signature),text-shadow .25s}
-    .nav-tab:hover{color:var(--gold-200) !important;text-shadow:0 0 14px rgba(236,217,172,.55)}
-    .nav-tab.border-tarnished-400{color:var(--gold-100) !important;text-shadow:0 0 16px rgba(236,217,172,.65)}
-    .nav-tab.border-tarnished-400::after{
-      content:"✦";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);
-      font-size:8px;color:var(--gold-300);text-shadow:0 0 10px rgba(236,217,172,.9);pointer-events:none;
-    }
-
-    /* ── 금박 타이포: 보스전 타이틀 ── */
-    #page-sanctuary h1, main section h2{
-      background:linear-gradient(180deg,#fdf6e0 0%,#f0deb2 34%,#c8a86b 58%,#8c6d3f 78%,#e6d3ad 100%);
-      -webkit-background-clip:text;background-clip:text;
-      -webkit-text-fill-color:transparent;color:transparent;
-      filter:drop-shadow(0 2px 10px rgba(200,168,107,.28)) drop-shadow(0 1px 1px rgba(0,0,0,.9));
-    }
-    #page-sanctuary h1{font-size:clamp(19px,5.2vw,33px) !important;letter-spacing:.06em !important;line-height:1.55 !important}
-    main section h2{font-size:clamp(21px,5.4vw,34px) !important;letter-spacing:.06em !important}
-    .portal-card h2{font-size:clamp(16px,4.4vw,19px) !important}
-    main h3{color:var(--gold-100);text-shadow:0 0 18px rgba(200,168,107,.22)}
-    .font-cinzel{letter-spacing:.22em}
-
-    /* ── 히어로: 보라빛 제거 → 황금 후광 ── */
-    #page-sanctuary .blur-3xl{
-      background:radial-gradient(circle,rgba(236,217,172,.34) 0%,rgba(200,168,107,.16) 46%,transparent 74%) !important;
-      animation:haloPulse 6.5s ease-in-out infinite;
-    }
-    @keyframes haloPulse{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1)}50%{opacity:.78;transform:translate(-50%,-50%) scale(1.07)}}
-    .crest-glow{
-      filter:drop-shadow(0 0 2px rgba(247,236,210,.65)) drop-shadow(0 0 26px rgba(236,217,172,.4)) drop-shadow(0 0 64px rgba(200,168,107,.26)) !important;
-    }
-    #page-sanctuary{overflow-x:clip}
-
-    /* JS가 주입하는 룬 아크 / 고딕 아치 */
-    .erdtree-rings{position:absolute;left:50%;top:50%;width:min(86vw,520px);aspect-ratio:1;
-      transform:translate(-50%,-56%);opacity:.85;
-      -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%);
-              mask-image:linear-gradient(180deg,#000 62%,transparent 96%);pointer-events:none;z-index:0}
-    .erdtree-rings .er-ring{position:absolute;inset:0;border-radius:50%;
-      border:1px solid rgba(220,192,138,.30)}
-    .erdtree-rings .er-ring.r2{inset:7%;border-color:rgba(220,192,138,.20);border-style:dashed;
-      animation:ringSpin 140s linear infinite}
-    .erdtree-rings .er-ring.r3{inset:15%;border-color:rgba(220,192,138,.14);
-      animation:ringSpinRev 190s linear infinite}
-    .erdtree-rings .er-arc{position:absolute;inset:3.5%;border-radius:50%;
-      border:2px solid transparent;border-top-color:rgba(247,236,210,.75);
-      border-bottom-color:rgba(200,168,107,.5);
-      filter:drop-shadow(0 0 8px rgba(236,217,172,.55));
-      animation:ringSpin 70s linear infinite}
-    .erdtree-rings .er-arc.a2{inset:11%;border-top-color:transparent;border-bottom-color:transparent;
-      border-left-color:rgba(236,217,172,.55);border-right-color:rgba(158,42,59,.5);
-      animation:ringSpinRev 95s linear infinite}
-    .erdtree-rings .er-arch{position:absolute;left:50%;top:-4%;width:62%;height:112%;
-      transform:translateX(-50%);border:1px solid rgba(220,192,138,.20);
-      border-bottom:none;border-radius:999px 999px 0 0;
-      box-shadow:inset 0 0 60px rgba(200,168,107,.08),0 0 40px rgba(200,168,107,.06)}
-    .erdtree-rings .er-pillar{position:absolute;left:50%;top:-16%;width:34%;height:128%;
-      transform:translateX(-50%);
-      background:linear-gradient(180deg,rgba(247,236,210,.20),rgba(236,217,172,.07) 55%,transparent 92%);
-      -webkit-mask-image:linear-gradient(90deg,transparent,#000 32%,#000 68%,transparent);
-              mask-image:linear-gradient(90deg,transparent,#000 32%,#000 68%,transparent);
-      animation:erdtreeBreath 7s ease-in-out infinite}
-    @keyframes ringSpin{to{transform:rotate(360deg)}}
-    @keyframes ringSpinRev{to{transform:rotate(-360deg)}}
-
-    /* ── 황금 구분선: 중앙 다이아몬드 + 흐르는 빛 ── */
-    .boss-divider{position:relative;overflow:visible;height:1px;
-      background:linear-gradient(90deg,transparent,rgba(140,109,63,.55) 18%,#ecd9ac 50%,rgba(140,109,63,.55) 82%,transparent) !important;
-      box-shadow:0 0 12px rgba(236,217,172,.35)}
-    .boss-divider::after{content:"◆";position:absolute;left:50%;top:50%;
-      transform:translate(-50%,-50%) rotate(0deg);font-size:7px;color:var(--gold-200);
-      text-shadow:0 0 12px rgba(247,236,210,.95);background:transparent;padding:0 6px}
-
-    /* ── 석판 프레임 강화 ── */
-    .elden-frame{
-      background:
-        radial-gradient(ellipse 120% 60% at 50% -10%,rgba(236,217,172,.10),transparent 60%),
-        linear-gradient(180deg,rgba(24,20,32,.96),rgba(9,8,12,.985) 55%,rgba(14,11,18,.97)) !important;
-      border:1px solid rgba(220,192,138,.55) !important;
-      box-shadow:0 0 0 1px rgba(5,5,7,.95),inset 0 1px 0 rgba(247,236,210,.22),
-        inset 0 0 0 3px rgba(5,5,7,.85),inset 0 0 0 4px rgba(200,168,107,.30),
-        inset 0 -28px 44px rgba(0,0,0,.55),0 22px 52px rgba(0,0,0,.88),
-        0 0 36px rgba(200,168,107,.06) !important;
-      transition:border-color .35s var(--ease-signature),box-shadow .35s var(--ease-signature),transform .35s var(--ease-signature);
-    }
-    .corner-ornament::before,.corner-ornament::after{
-      color:var(--gold-200) !important;text-shadow:0 0 12px rgba(247,236,210,.95) !important}
-
-    /* 포털/카드: 빛이 쓸고 지나가는 호버·터치 */
-    .portal-card,.star-card{position:relative;overflow:hidden}
-    .portal-card:hover,.portal-card:focus-visible{
-      border-color:rgba(247,236,210,.9) !important;
-      box-shadow:0 0 0 1px rgba(5,5,7,.95),inset 0 1px 0 rgba(247,236,210,.35),
-        inset 0 0 0 4px rgba(200,168,107,.4),inset 0 0 44px rgba(200,168,107,.13),
-        0 26px 56px rgba(0,0,0,.9),0 0 44px rgba(236,217,172,.20) !important}
-    .grace-sweep{position:absolute;top:-30%;bottom:-30%;left:-65%;width:38%;pointer-events:none;
-      background:linear-gradient(100deg,transparent,rgba(247,236,210,.16) 45%,rgba(247,236,210,.30) 52%,transparent);
-      transform:skewX(-16deg);transition:left .8s var(--ease-signature);z-index:1}
-    .portal-card:hover .grace-sweep,.portal-card:active .grace-sweep,
-    .star-card:hover .grace-sweep,.star-card:active .grace-sweep{left:115%}
-    .star-card{transition:border-color .3s,box-shadow .3s,transform .3s var(--ease-signature)}
-    .star-card:hover{transform:translateY(-3px);
-      box-shadow:0 18px 40px rgba(0,0,0,.85),0 0 34px rgba(200,168,107,.18) !important}
-    button:active{transform:scale(.985)}
-    .portal-card:active{transform:scale(.99)}
-    :focus-visible{outline:2px solid rgba(236,217,172,.9) !important;outline-offset:2px;
-      box-shadow:0 0 18px rgba(236,217,172,.45) !important}
-
-    /* 인용구: 성전의 석문처럼 */
-    blockquote{
-      background:linear-gradient(90deg,rgba(200,168,107,.13),rgba(5,5,7,.9) 42%) !important;
-      border-left:2px solid var(--gold-300) !important;
-      box-shadow:inset 0 0 34px rgba(200,168,107,.07),0 10px 28px rgba(0,0,0,.6)}
-
-    /* ── 지도: 축복 핀 맥동 + 내부 비네팅 ── */
-    #map-viewport{box-shadow:inset 0 0 0 1px rgba(220,192,138,.35),inset 0 0 70px rgba(0,0,0,.85),0 0 34px rgba(200,168,107,.10)}
-    .region-pin{min-width:44px;min-height:44px}
-    .pin-gem{position:relative}
-    .pin-gem::after{content:"";position:absolute;inset:-9px;border-radius:50%;
-      border:1px solid rgba(247,236,210,.55);opacity:0;animation:gracePulse 2.8s ease-out infinite}
-    @keyframes gracePulse{0%{transform:scale(.45);opacity:.85}70%{opacity:.12}100%{transform:scale(1.25);opacity:0}}
-    .region-quick-btn,.codex-tab,.view-mode-btn{min-height:44px !important}
-    .region-quick-btn:hover,.codex-tab:hover{border-color:rgba(236,217,172,.8) !important;
-      box-shadow:0 0 18px rgba(200,168,107,.22)}
-
-    /* 보스 배너 */
-    #boss-banner>div{
-      background:linear-gradient(180deg,rgba(16,13,22,.97),rgba(5,5,7,.97)) !important;
-      border-top:1px solid rgba(236,217,172,.65) !important;
-      border-bottom:1px solid rgba(236,217,172,.65) !important;
-      box-shadow:0 0 54px rgba(200,168,107,.25),0 24px 54px rgba(0,0,0,.9) !important}
-    #boss-banner-text{letter-spacing:.12em}
-
-    /* 모달 */
-    #detail-modal .elden-frame,#register-modal .elden-frame{
-      box-shadow:0 0 0 1px rgba(5,5,7,.95),inset 0 0 0 4px rgba(200,168,107,.35),
-        0 30px 80px rgba(0,0,0,.95),0 0 70px rgba(200,168,107,.16) !important}
-
-    /* 스크롤 등장 */
-    .reveal-init{opacity:0;transform:translateY(16px)}
-    .reveal-init.revealed{opacity:1;transform:none;
-      transition:opacity .7s var(--ease-signature),transform .7s var(--ease-signature)}
-    .page-active{animation:pageRevealGold .55s var(--ease-signature) forwards}
-    @keyframes pageRevealGold{from{opacity:0;transform:translateY(12px);filter:brightness(1.5) blur(2px)}
-      to{opacity:1;transform:none;filter:none}}
-
-    /* 포인터를 따라다니는 축복의 빛 / 터치 파문 */
-    #grace-light{position:fixed;left:0;top:0;width:520px;height:520px;z-index:2;pointer-events:none;
-      border-radius:50%;opacity:0;mix-blend-mode:screen;
-      background:radial-gradient(circle,rgba(247,236,210,.13) 0%,rgba(200,168,107,.06) 42%,transparent 68%);
-      transform:translate(-50%,-50%)}
-    .grace-ripple{position:fixed;z-index:61;pointer-events:none;border-radius:50%;
-      border:1.5px solid rgba(247,236,210,.85);
-      box-shadow:0 0 22px rgba(236,217,172,.65),inset 0 0 18px rgba(236,217,172,.4);
-      transform:translate(-50%,-50%);animation:rippleOut .85s var(--ease-signature) forwards}
-    @keyframes rippleOut{from{width:10px;height:10px;opacity:1}to{width:130px;height:130px;opacity:0}}
-    #gold-dust{position:fixed;inset:0;z-index:1;pointer-events:none}
-
-    ::selection{background:rgba(200,168,107,.45);color:#fdf6e0}
-    ::-webkit-scrollbar{width:8px;height:8px}
-    ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8c6d3f,#4a381e);border-radius:0;
-      border:1px solid rgba(236,217,172,.35)}
-    @media (max-width:639px){
-      .erdtree-rings{width:min(96vw,400px)}
-      body::before{opacity:.8}
-    }
-    @media (prefers-reduced-motion:reduce){
-      html{scroll-behavior:auto}
-      *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;
-        transition-duration:.001s !important}
-      .reveal-init{opacity:1;transform:none}
-      #grace-light{display:none}
-    }
-  </style>
 </head>
 <body class="stone-surface min-h-[100dvh] flex flex-col selection:bg-tarnished-600/40 selection:text-tarnished-100">
 
@@ -440,7 +221,7 @@
     <div class="bg-obsidian-950/95 border-y border-tarnished-500/40 py-3 px-4 sm:py-3.5 sm:px-6 text-center shadow-2xl">
       <div class="boss-divider mb-2"></div>
       <p id="boss-banner-sub" class="font-cinzel text-[10px] tracking-[0.26em] text-tarnished-400 uppercase mb-1">SANCTUARY RESONANCE</p>
-      <p id="boss-banner-text" class="text-[13px] sm:text-base font-bold text-tarnished-100 tracking-[0.05em] leading-relaxed">제Ⅰ악장: Sin Sanctuary — 성역의 진혼곡</p>
+      <p id="boss-banner-text" class="text-[13px] sm:text-base font-bold text-tarnished-100 tracking-[0.05em] leading-relaxed">제Ⅰ악장: Sin Sanctuary</p>
       <div class="boss-divider mt-2"></div>
     </div>
   </div>
@@ -1197,7 +978,7 @@
           </div>
           <div id="reg-preview-wrap" class="hidden mt-2.5 p-2.5 bg-obsidian-950/90 border border-tarnished-600/35 rounded flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-              <img id="reg-preview-img" src="" alt="초상화 미리보기" class="w-12 h-14 object-cover object-top rounded border border-tarnished-500/50 shrink-0" />
+              <img id="reg-preview-img" src="" alt="초상화 미리보기" class="w-12 h-16 object-cover object-top rounded border border-tarnished-500/50 shrink-0" />
               <p id="reg-file-status" class="text-[11px] text-tarnished-300 truncate">이미지 미리보기</p>
             </div>
             <button type="button" id="reg-clear-img-btn" class="px-2.5 py-1.5 bg-crimson-900/50 hover:bg-crimson-700 border border-crimson-600/60 text-rose-200 text-[11px] rounded shrink-0 transition">이미지 제거</button>
@@ -1377,26 +1158,26 @@
       var ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ'];
       var tracks = [
         {
-          title: '제Ⅰ악장: Sin Sanctuary — 성역의 진혼곡',
-          sub: 'Cathedral Requiem',
+          title: '제Ⅰ악장: Sin Sanctuary',
+          sub: 'Sin (S)',
           src: 'SIN (S).m4a',
           fileName: 'SIN (S).m4a',
           baseFreq: 110.0,
           chord: [1, 1.189, 1.498, 2.0]
         },
         {
-          title: '제Ⅱ악장: Ashes of Astarte — 부유하는 여덟 대륙',
-          sub: 'Gothic Organ Synth',
-          src: '',
-          fileName: '',
+          title: '제Ⅱ악장: Sin Sanctuary',
+          sub: 'S I N',
+          src: 'S I N.m4a',
+          fileName: 'S I N.m4a',
           baseFreq: 98.0,
           chord: [1, 1.189, 1.498, 1.782]
         },
         {
-          title: '제Ⅲ악장: Four Horsemen — 묵시록의 진군',
-          sub: 'Abyssal Choir Synth',
-          src: '',
-          fileName: '',
+          title: '제Ⅲ악장: Sin Sanctuary',
+          sub: 'SIN (I)',
+          src: 'SIN (I).m4a',
+          fileName: 'SIN (I).m4a',
           baseFreq: 87.31,
           chord: [1, 1.26, 1.498, 1.888]
         }
@@ -1475,13 +1256,12 @@
         if (!wrap) return;
         wrap.innerHTML = tracks.map(function (t, i) {
           var active = i === currentTrackIdx;
-          var fileLabel = t.fileName ? escapeHtml(t.fileName) : '내장 신스 폴백';
           return '<div class="p-2.5 rounded border transition ' +
             (active ? 'bg-tarnished-900/55 border-tarnished-400' : 'bg-obsidian-950/90 border-tarnished-600/35 hover:border-tarnished-500/60') + '">' +
             '<div class="flex items-start justify-between gap-2">' +
             '<button type="button" data-track-select="' + i + '" class="text-left min-w-0 flex-1">' +
             '<p class="text-xs font-bold truncate ' + (active ? 'text-tarnished-100' : 'text-parchment-200') + '">' + escapeHtml(t.title) + '</p>' +
-            '<p class="text-[10.5px] text-parchment-400 truncate mt-0.5">' + escapeHtml(t.sub) + ' · ' + fileLabel + '</p>' +
+            '<p class="text-[10.5px] text-parchment-400 truncate mt-0.5">' + escapeHtml(t.sub) + '</p>' +
             '</button>' +
             '<label class="shrink-0 px-2 py-1 text-[10px] rounded border border-tarnished-600/50 bg-obsidian-900 hover:border-tarnished-300 text-tarnished-200 whitespace-nowrap">' +
             '음원 변경' +
@@ -1662,7 +1442,7 @@
       }
 
       // ---------- Ⅳ. 명부 (12별 데이터 & 상태) ----------
-      var STORAGE_KEY = 'sin_sanctuary_roster_v9';
+      var STORAGE_KEY = 'sin_sanctuary_roster_v10';
       var LEGACY_STORAGE_KEYS = ['sin_sanctuary_roster_v8', 'sin_sanctuary_roster_v7'];
       var VIEW_MODE_KEY = 'sin_sanctuary_view_mode';
 
@@ -1941,7 +1721,7 @@
         if (isHero) {
           return '<button type="button" data-char-id="' + safeId + '" style="--star-rim:' + escapeHtml(rim) + ';" class="star-card elden-frame corner-ornament rounded overflow-hidden text-left group transition-all duration-300 w-full flex flex-col sm:flex-row">' +
             '<div class="h-[3px] sm:h-auto sm:w-[4px] shrink-0 pointer-events-none" style="' + topStyle + '"></div>' +
-            '<div class="relative h-36 sm:h-auto sm:w-52 shrink-0 bg-obsidian-950 overflow-hidden border-b sm:border-b-0 sm:border-r border-tarnished-600/35 pointer-events-none">' + media + '</div>' +
+            '<div class="relative aspect-[3/4] w-full sm:w-52 shrink-0 bg-obsidian-950 overflow-hidden border-b sm:border-b-0 sm:border-r border-tarnished-600/35 pointer-events-none">' + media + '</div>' +
             '<div class="p-4 pb-6 sm:p-6 flex-1 flex flex-col justify-between min-w-0 pointer-events-none">' +
             '<div>' +
             '<div class="flex flex-wrap items-center gap-1.5 mb-2">' +
@@ -1964,7 +1744,7 @@
 
         return '<button type="button" data-char-id="' + safeId + '" style="--star-rim:' + escapeHtml(rim) + ';" class="star-card elden-frame corner-ornament rounded overflow-hidden text-left group transition-all duration-300 md:hover:-translate-y-0.5 flex flex-col min-w-0">' +
           '<div class="h-[3px] w-full shrink-0 pointer-events-none" style="' + topStyle + '"></div>' +
-          '<div class="relative h-28 sm:h-36 w-full bg-obsidian-950 overflow-hidden border-b border-tarnished-600/35 pointer-events-none">' +
+          '<div class="relative aspect-[3/4] w-full bg-obsidian-950 overflow-hidden border-b border-tarnished-600/35 pointer-events-none">' +
           media +
           '<div class="absolute inset-x-1.5 top-1.5 flex items-center justify-between pointer-events-none">' +
           '<span class="px-1.5 py-0.5 text-[9.5px] font-bold bg-obsidian-950/90 border border-tarnished-500/45 text-parchment-200 rounded truncate max-w-[80%]">' + safeRegion + '</span>' +
@@ -1992,8 +1772,8 @@
         var safeName = escapeHtml(c.name);
         var safeEn = c.enName ? escapeHtml(c.enName) : '';
         var thumb = c.imageUrl
-          ? '<img src="' + escapeHtml(c.imageUrl) + '" alt="' + safeName + '" class="w-10 h-10 rounded object-cover object-top border border-tarnished-500/50 shrink-0 pointer-events-none" />'
-          : '<span class="w-10 h-10 rounded shrink-0 pointer-events-none" style="' + swStyle + '"></span>';
+          ? '<img src="' + escapeHtml(c.imageUrl) + '" alt="' + safeName + '" class="w-10 aspect-[3/4] rounded object-cover object-top border border-tarnished-500/50 shrink-0 pointer-events-none" />'
+          : '<span class="w-10 aspect-[3/4] rounded shrink-0 pointer-events-none" style="' + swStyle + '"></span>';
 
         return '<button type="button" data-char-id="' + escapeHtml(c.id) + '" class="w-full text-left flex items-center gap-3 px-3 py-3 sm:px-4 hover:bg-obsidian-800/70 active:bg-tarnished-900/30 transition group">' +
           '<span class="w-[4px] self-stretch rounded-full shrink-0 pointer-events-none" style="' + topStyle + '"></span>' +
@@ -2745,122 +2525,6 @@
         init();
       }
     })();
-  </script>
-
-  <!-- ═══ ELDEN ENHANCEMENT SCRIPT : 룬 아크 주입 · 황금 먼지 · 축복의 빛 ═══ -->
-  <script>
-  (function(){
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* 1) 히어로 뒤 룬 아크 + 고딕 아치 + 빛기둥 주입 (장식 전용) */
-    var hero = document.querySelector('#page-sanctuary .relative.mb-6, #page-sanctuary .relative');
-    if (hero && !hero.querySelector('.erdtree-rings')) {
-      var rings = document.createElement('div');
-      rings.className = 'erdtree-rings';
-      rings.setAttribute('aria-hidden','true');
-      rings.innerHTML = '<div class="er-pillar"></div><div class="er-arch"></div>' +
-        '<div class="er-ring"></div><div class="er-ring r2"></div><div class="er-ring r3"></div>' +
-        '<div class="er-arc"></div><div class="er-arc a2"></div>';
-      hero.insertBefore(rings, hero.firstChild);
-    }
-
-    /* 2) 카드 빛 스윕 요소 주입 */
-    function addSweeps(root){
-      (root||document).querySelectorAll('.portal-card,.star-card').forEach(function(el){
-        if (!el.querySelector(':scope > .grace-sweep')) {
-          var sp = document.createElement('span');
-          sp.className = 'grace-sweep'; sp.setAttribute('aria-hidden','true');
-          el.appendChild(sp);
-        }
-      });
-    }
-    addSweeps(document);
-    var roster = document.getElementById('roster-container');
-    if (roster && window.MutationObserver) {
-      new MutationObserver(function(){ addSweeps(roster); }).observe(roster,{childList:true,subtree:true});
-    }
-
-    /* 3) 스크롤 등장 */
-    if (!reduced && window.IntersectionObserver) {
-      var targets = document.querySelectorAll('.elden-frame, main section h2, blockquote');
-      var io = new IntersectionObserver(function(entries){
-        entries.forEach(function(en){
-          if (en.isIntersecting) { en.target.classList.add('revealed'); io.unobserve(en.target); }
-        });
-      },{threshold:.08, rootMargin:'0px 0px -4% 0px'});
-      targets.forEach(function(el){ el.classList.add('reveal-init'); io.observe(el); });
-      /* 탭 전환으로 새로 보이는 요소도 관찰 유지 (IO가 자동 감지) */
-    }
-
-    if (reduced) return;
-
-    /* 4) 황금 먼지 파티클 (기존 불씨 캔버스와 별도 레이어) */
-    var dust = document.createElement('canvas');
-    dust.id = 'gold-dust'; dust.setAttribute('aria-hidden','true');
-    document.body.appendChild(dust);
-    var dctx = dust.getContext('2d');
-    var W,H,parts=[];
-    function sizeDust(){
-      W = dust.width = window.innerWidth; H = dust.height = window.innerHeight;
-      var count = W < 640 ? 30 : 62;
-      parts = Array.from({length:count}, function(){
-        var big = Math.random() < .14;
-        return { x:Math.random()*W, y:Math.random()*H,
-          r: big ? Math.random()*2.6+1.8 : Math.random()*1.3+.4,
-          vy:-(Math.random()*.32+.07), vx:(Math.random()-.5)*.16,
-          ph:Math.random()*Math.PI*2, sp:Math.random()*.02+.006,
-          a: big ? Math.random()*.28+.12 : Math.random()*.6+.25 };
-      });
-    }
-    sizeDust();
-    window.addEventListener('resize', sizeDust);
-    var dustRunning = true;
-    document.addEventListener('visibilitychange', function(){ dustRunning = !document.hidden; });
-    (function dustTick(){
-      requestAnimationFrame(dustTick);
-      if (!dustRunning || !dctx) return;
-      dctx.clearRect(0,0,W,H);
-      for (var i=0;i<parts.length;i++){
-        var p = parts[i];
-        p.x += p.vx + Math.sin(p.ph)*.12; p.y += p.vy; p.ph += p.sp;
-        if (p.y < -12){ p.y = H+12; p.x = Math.random()*W; }
-        if (p.x < -12) p.x = W+12; if (p.x > W+12) p.x = -12;
-        var tw = .55 + .45*Math.sin(p.ph*2.2);
-        var g = dctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
-        g.addColorStop(0,'rgba(247,236,210,'+(p.a*tw)+')');
-        g.addColorStop(.4,'rgba(220,192,138,'+(p.a*tw*.45)+')');
-        g.addColorStop(1,'rgba(200,168,107,0)');
-        dctx.fillStyle = g;
-        dctx.beginPath(); dctx.arc(p.x,p.y,p.r*4,0,Math.PI*2); dctx.fill();
-      }
-    })();
-
-    /* 5) 포인터를 따라다니는 축복의 빛 (마우스 환경) */
-    if (window.matchMedia('(pointer: fine)').matches) {
-      var light = document.createElement('div');
-      light.id = 'grace-light'; light.setAttribute('aria-hidden','true');
-      document.body.appendChild(light);
-      var tx=innerWidth/2, ty=innerHeight/3, lx=tx, ly=ty, shown=false;
-      window.addEventListener('pointermove', function(e){
-        tx=e.clientX; ty=e.clientY;
-        if(!shown){ shown=true; light.style.opacity='1'; light.style.transition='opacity .8s'; }
-      },{passive:true});
-      (function follow(){
-        requestAnimationFrame(follow);
-        lx += (tx-lx)*.07; ly += (ty-ly)*.07;
-        light.style.left = lx+'px'; light.style.top = ly+'px';
-      })();
-    }
-
-    /* 6) 터치/클릭 시 축복 파문 */
-    window.addEventListener('pointerdown', function(e){
-      var r = document.createElement('div');
-      r.className = 'grace-ripple'; r.setAttribute('aria-hidden','true');
-      r.style.left = e.clientX+'px'; r.style.top = e.clientY+'px';
-      document.body.appendChild(r);
-      setTimeout(function(){ r.remove(); }, 900);
-    },{passive:true});
-  })();
   </script>
 </body>
 </html>
