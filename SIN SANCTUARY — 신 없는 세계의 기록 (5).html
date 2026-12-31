@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SIN SANCTUARY — 신 없는 세계의 기록</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Serif+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              950: '#050507',
+              900: '#0b0a0f',
+              850: '#121018',
+              800: '#1a1722'
+            },
+            tarnished: {
+              100: '#f5ebd6',
+              200: '#e6d3ad',
+              300: '#d4b883',
+              400: '#c8a86b',
+              500: '#a6864b',
+              600: '#8c6d3f',
+              800: '#4a381e',
+              900: '#291e0f'
+            },
+            crimson: {
+              600: '#9e2a3b',
+              700: '#6b1d29',
+              900: '#360c13'
+            },
+            parchment: {
+              100: '#f0ebe1',
+              300: '#cfc6b6',
+              400: '#9e9587',
+              600: '#696258'
+            }
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            cormorant: ['Cormorant Garamond', 'serif'],
+            serif: ['Noto Serif KR', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #050507;
+      color: #f0ebe1;
+      font-family: 'Noto Serif KR', serif;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      overflow-x: clip;
+      line-height: 1.78;
+    }
+
+    button, a, label, [role="button"], select {
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    /* 미세한 석재 질감 및 심연 비네팅 */
+    .stone-surface {
+      background-color: #050507;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(200, 168, 107, 0.08), transparent 62%),
+        radial-gradient(circle at 50% 100%, rgba(107, 29, 41, 0.14), transparent 68%);
+    }
+
+    /* 이중 금선 석판 프레임 */
+    .elden-frame {
+      position: relative;
+      background: linear-gradient(180deg, rgba(18, 16, 24, 0.95) 0%, rgba(9, 8, 12, 0.98) 100%);
+      border: 1px solid rgba(200, 168, 107, 0.45);
+      box-shadow:
+        0 0 0 1px rgba(5, 5, 7, 0.9),
+        inset 0 0 0 3px rgba(5, 5, 7, 0.85),
+        inset 0 0 0 4px rgba(140, 109, 63, 0.24),
+        0 18px 44px rgba(0, 0, 0, 0.85);
+    }
+
+    /* 모서리 다이아몬드 세공 (터치 방해 방지 pointer-events: none) */
+    .corner-ornament::before,
+    .corner-ornament::after {
+      content: '✦';
+      position: absolute;
+      font-size: 9px;
+      color: #c8a86b;
+      line-height: 1;
+      pointer-events: none;
+      text-shadow: 0 0 8px rgba(200, 168, 107, 0.6);
+      z-index: 2;
+    }
+    .corner-ornament::before { top: 6px; left: 8px; }
+    .corner-ornament::after { bottom: 6px; right: 8px; }
+    @media (min-width: 640px) {
+      .corner-ornament::before,
+      .corner-ornament::after { font-size: 11px; }
+      .corner-ornament::before { top: 7px; left: 9px; }
+      .corner-ornament::after { bottom: 7px; right: 9px; }
+    }
+
+    /* 방사형 황금 구분선 */
+    .boss-divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(140, 109, 63, 0.4) 20%, rgba(230, 211, 173, 0.95) 50%, rgba(140, 109, 63, 0.4) 80%, transparent 100%);
+    }
+
+    /* 은빛·자수정 문장 빛무리 */
+    .crest-glow {
+      filter:
+        drop-shadow(0 0 1px rgba(245, 240, 255, 0.5))
+        drop-shadow(0 0 20px rgba(192, 132, 252, 0.34))
+        drop-shadow(0 0 38px rgba(200, 168, 107, 0.18));
+    }
+
+    /* 지도 위 축복(Grace) 룬 링 */
+    @keyframes graceRing {
+      0%, 100% {
+        box-shadow: 0 0 6px rgba(230, 211, 173, 0.42);
+        transform: rotate(45deg) scale(1);
+        opacity: 0.8;
+      }
+      50% {
+        box-shadow: 0 0 15px rgba(245, 235, 214, 0.92);
+        transform: rotate(45deg) scale(1.16);
+        opacity: 1;
+      }
+    }
+    .pin-gem {
+      background: transparent;
+      pointer-events: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .grace-rune {
+      animation: graceRing 2.6s infinite ease-in-out;
+    }
+    .grace-rune-active {
+      border-color: #fff8e7 !important;
+      border-width: 2px !important;
+      background: radial-gradient(circle, rgba(245, 235, 214, 0.32) 0%, transparent 72%) !important;
+      box-shadow: 0 0 18px rgba(255, 238, 185, 0.95), inset 0 0 8px rgba(255, 238, 185, 0.5) !important;
+    }
+
+    /* 이퀄라이저 애니메이션 */
+    @keyframes eqBar {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-playing span:nth-child(1) { animation: eqBar 0.7s infinite ease-in-out; }
+    .eq-playing span:nth-child(2) { animation: eqBar 0.5s infinite ease-in-out 0.15s; }
+    .eq-playing span:nth-child(3) { animation: eqBar 0.8s infinite ease-in-out 0.3s; }
+    .eq-playing span:nth-child(4) { animation: eqBar 0.6s infinite ease-in-out 0.1s; }
+
+    /* 페이지 전환 (display를 덮어쓰지 않아 flex 레이아웃 유지) */
+    @keyframes pageReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-active {
+      animation: pageReveal 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-hidden {
+      display: none !important;
+    }
+
+    /* iOS 입력 확대 방지 */
+    @media (max-width: 639px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    /* 스크롤바 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #050507; }
+    ::-webkit-scrollbar-thumb { background: #4a381e; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #c8a86b; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 2줄 말줄임 */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 카드 호버 림 */
+    .star-card:hover {
+      border-color: var(--star-rim, #c8a86b) !important;
+    }
+  </style>
+</head>
+<body class="stone-surface min-h-[100dvh] flex flex-col selection:bg-tarnished-600/40 selection:text-tarnished-100">
+
+  <!-- 배경 황금 불씨 & 잿가루 파티클 캔버스 -->
+  <canvas id="ember-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- 상단 보스 조우 스타일 알림 토스트 -->
+  <div id="boss-banner" class="fixed top-[calc(env(safe-area-inset-top)+6.75rem)] sm:top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-500 w-[calc(100%-1.5rem)] max-w-xl">
+    <div class="bg-obsidian-950/95 border-y border-tarnished-500/40 py-3 px-4 sm:py-3.5 sm:px-6 text-center shadow-2xl">
+      <div class="boss-divider mb-2"></div>
+      <p id="boss-banner-sub" class="font-cinzel text-[10px] tracking-[0.26em] text-tarnished-400 uppercase mb-1">SANCTUARY RESONANCE</p>
+      <p id="boss-banner-text" class="text-[13px] sm:text-base font-bold text-tarnished-100 tracking-[0.05em] leading-relaxed">제Ⅰ악장: Sin Sanctuary</p>
+      <div class="boss-divider mt-2"></div>
+    </div>
+  </div>
+
+  <!-- 상단 고정 헤더 -->
+  <header class="sticky top-0 z-40 bg-obsidian-950/95 backdrop-blur-md border-b border-tarnished-600/40 shadow-[0_6px_25px_rgba(0,0,0,0.85)] pt-[env(safe-area-inset-top)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-0 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+
+      <!-- 좌측: 엠블럼 & 타이틀 -->
+      <button type="button" id="brand-home-btn" class="flex items-center gap-2 sm:gap-3 text-left group focus:outline-none min-w-0 shrink">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0">
+          <div class="w-5 h-5 sm:w-6 sm:h-6 rotate-45 border border-tarnished-400/80 bg-obsidian-900 flex items-center justify-center group-hover:border-tarnished-200 transition">
+            <span class="-rotate-45 text-tarnished-300 text-[9px] sm:text-xs font-cinzel font-bold leading-none pointer-events-none">✦</span>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <span class="font-cinzel font-black text-[11px] sm:text-sm tracking-[0.08em] sm:tracking-[0.22em] text-tarnished-200 group-hover:text-tarnished-100 block leading-tight whitespace-nowrap">SIN SANCTUARY</span>
+          <span class="text-[10px] text-parchment-400 tracking-[0.14em] hidden sm:block mt-0.5 leading-none">마계 합작 아카이브</span>
+        </div>
+      </button>
+
+      <!-- 중앙: 데스크톱 4탭 내비게이션 -->
+      <nav class="hidden md:flex items-center gap-3 lg:gap-5" aria-label="메인 내비게이션">
+        <button type="button" data-nav="sanctuary" class="nav-tab px-4 py-2 text-xs lg:text-sm tracking-[0.14em] transition border-b-2 border-tarnished-400 text-tarnished-100 font-bold whitespace-nowrap">Ⅰ. 성역</button>
+        <button type="button" data-nav="codex" class="nav-tab px-4 py-2 text-xs lg:text-sm tracking-[0.14em] transition border-b-2 border-transparent text-parchment-400 hover:text-tarnished-200 whitespace-nowrap">Ⅱ. 성전</button>
+        <button type="button" data-nav="atlas" class="nav-tab px-4 py-2 text-xs lg:text-sm tracking-[0.14em] transition border-b-2 border-transparent text-parchment-400 hover:text-tarnished-200 whitespace-nowrap">Ⅲ. 판도</button>
+        <button type="button" data-nav="roster" class="nav-tab px-4 py-2 text-xs lg:text-sm tracking-[0.14em] transition border-b-2 border-transparent text-parchment-400 hover:text-tarnished-200 whitespace-nowrap">Ⅳ. 명부</button>
+      </nav>
+
+      <!-- 우측: 3곡 주크박스 BGM 컨트롤러 -->
+      <div id="bgm-control-wrap" class="relative flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" id="bgm-prev-btn" title="이전 트랙" aria-label="이전 트랙"
+          class="hidden sm:flex w-8 h-9 bg-obsidian-900 hover:bg-obsidian-800 border border-tarnished-600/50 hover:border-tarnished-400 text-tarnished-300 text-xs items-center justify-center rounded transition">◀</button>
+
+        <button type="button" id="bgm-toggle-btn" aria-label="배경음악 재생 또는 정지"
+          class="h-9 px-2.5 sm:px-3 bg-obsidian-900 hover:bg-obsidian-800 border border-tarnished-500/70 hover:border-tarnished-300 rounded flex items-center gap-1.5 sm:gap-2 transition">
+          <span id="bgm-eq" class="flex items-end gap-[2px] h-3 w-3 shrink-0 pointer-events-none">
+            <span class="w-[2px] h-full bg-tarnished-400 origin-bottom scale-y-25"></span>
+            <span class="w-[2px] h-full bg-tarnished-400 origin-bottom scale-y-50"></span>
+            <span class="w-[2px] h-full bg-tarnished-400 origin-bottom scale-y-25"></span>
+            <span class="w-[2px] h-full bg-tarnished-400 origin-bottom scale-y-75"></span>
+          </span>
+          <span id="bgm-status-label" class="font-cinzel text-[10px] sm:text-xs font-bold tracking-wider text-parchment-300 whitespace-nowrap pointer-events-none">OFF</span>
+          <span id="bgm-track-index" class="hidden min-[380px]:inline font-cinzel text-[10px] text-tarnished-400 border-l border-tarnished-600/50 pl-1.5 whitespace-nowrap pointer-events-none">Ⅰ/Ⅲ</span>
+        </button>
+
+        <button type="button" id="bgm-next-btn" title="다음 트랙" aria-label="다음 트랙"
+          class="hidden sm:flex w-8 h-9 bg-obsidian-900 hover:bg-obsidian-800 border border-tarnished-600/50 hover:border-tarnished-400 text-tarnished-300 text-xs items-center justify-center rounded transition">▶</button>
+
+        <button type="button" id="playlist-toggle-btn"
+          class="h-9 px-2.5 sm:px-3 bg-tarnished-900/80 hover:bg-tarnished-800/80 border border-tarnished-400/70 text-tarnished-200 text-[11px] sm:text-xs tracking-wide rounded flex items-center gap-1 transition whitespace-nowrap">
+          <span class="pointer-events-none">악장</span>
+          <span class="text-[8px] pointer-events-none">▾</span>
+        </button>
+
+        <!-- 플레이리스트 드롭다운 -->
+        <div id="playlist-dropdown" class="hidden fixed left-3 right-3 top-[calc(env(safe-area-inset-top)+3.75rem)] sm:absolute sm:left-auto sm:right-0 sm:top-12 sm:w-[24rem] max-h-[calc(100dvh-5rem)] overflow-y-auto elden-frame corner-ornament rounded p-4 sm:p-5 z-50 overscroll-contain">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-tarnished-600/40">
+            <div class="min-w-0">
+              <p class="font-cinzel text-[10px] tracking-[0.2em] text-tarnished-400">SANCTUARY SOUNDTRACK</p>
+            </div>
+          </div>
+
+          <!-- 모바일 전용 재생 컨트롤 -->
+          <div class="sm:hidden grid grid-cols-3 gap-2 mb-3.5 p-2 bg-obsidian-950/90 border border-tarnished-600/35 rounded">
+            <button type="button" id="dropdown-prev-btn" class="py-2 bg-obsidian-900 active:bg-obsidian-800 border border-tarnished-600/40 text-tarnished-200 text-xs rounded">◀ 이전</button>
+            <button type="button" id="dropdown-play-btn" class="py-2 bg-tarnished-900/80 active:bg-obsidian-800 border border-tarnished-400/70 text-tarnished-100 text-xs font-bold rounded">재생</button>
+            <button type="button" id="dropdown-next-btn" class="py-2 bg-obsidian-900 active:bg-obsidian-800 border border-tarnished-600/40 text-tarnished-200 text-xs rounded">다음 ▶</button>
+          </div>
+
+          <div id="playlist-items" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 모바일 전용 균등 4열 탭 바 -->
+    <div class="grid grid-cols-4 md:hidden border-t border-tarnished-600/30 bg-obsidian-950/95 px-1.5">
+      <button type="button" data-nav="sanctuary" class="nav-tab min-h-[44px] py-2.5 px-1 text-[11px] tracking-[0.02em] border-b-2 border-tarnished-400 text-tarnished-100 font-bold whitespace-nowrap">Ⅰ. 성역</button>
+      <button type="button" data-nav="codex" class="nav-tab min-h-[44px] py-2.5 px-1 text-[11px] tracking-[0.02em] border-b-2 border-transparent text-parchment-400 whitespace-nowrap">Ⅱ. 성전</button>
+      <button type="button" data-nav="atlas" class="nav-tab min-h-[44px] py-2.5 px-1 text-[11px] tracking-[0.02em] border-b-2 border-transparent text-parchment-400 whitespace-nowrap">Ⅲ. 판도</button>
+      <button type="button" data-nav="roster" class="nav-tab min-h-[44px] py-2.5 px-1 text-[11px] tracking-[0.02em] border-b-2 border-transparent text-parchment-400 whitespace-nowrap">Ⅳ. 명부</button>
+    </div>
+  </header>
+
+  <audio id="audio-player" preload="auto"></audio>
+
+  <main class="relative z-10 flex-1 flex flex-col pb-[env(safe-area-inset-bottom)]">
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: Ⅰ. 성역 (SANCTUARY)                               -->
+    <!-- ========================================================= -->
+    <section id="page-sanctuary" class="page-active flex-1 flex flex-col justify-between max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:py-10 min-h-[calc(100dvh-6.25rem)] sm:min-h-[calc(100dvh-4rem)]">
+      <div class="my-auto py-7 sm:py-9 flex flex-col items-center text-center w-full">
+        <div class="relative mb-6 sm:mb-7 w-full flex flex-col items-center">
+          <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] max-w-[460px] h-[75%] rounded-full opacity-55 blur-3xl"
+               style="background: radial-gradient(circle, rgba(168, 85, 247, 0.28) 0%, rgba(200, 168, 107, 0.14) 50%, transparent 78%);"></div>
+
+          <img id="custom-logo-img" src="sinsanctuary.png" alt="Sin Sanctuary 합작 로고"
+            onerror="this.onerror=null; this.classList.add('hidden'); var fb=document.getElementById('default-crest-svg'); if(fb) fb.classList.remove('hidden');"
+            class="relative z-10 w-full max-w-[300px] sm:max-w-[440px] md:max-w-[540px] max-h-44 sm:max-h-56 h-auto object-contain mx-auto crest-glow select-none pointer-events-none" />
+
+          <div id="default-crest-svg" class="hidden relative z-10 crest-glow w-full pointer-events-none">
+            <svg viewBox="0 0 640 360" class="w-full max-w-[300px] sm:max-w-[440px] md:max-w-[540px] max-h-44 sm:max-h-56 h-auto mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="crestSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="32%" stop-color="#e9e1f7" />
+                  <stop offset="68%" stop-color="#9e8ec2" />
+                  <stop offset="100%" stop-color="#f5ebd6" />
+                </linearGradient>
+                <linearGradient id="crestAmethyst" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#d8b4fe" />
+                  <stop offset="45%" stop-color="#7e22ce" />
+                  <stop offset="100%" stop-color="#2e1065" />
+                </linearGradient>
+              </defs>
+              <circle cx="320" cy="180" r="118" stroke="url(#crestSilver)" stroke-width="2.2" stroke-opacity="0.88" />
+              <circle cx="320" cy="180" r="110" stroke="url(#crestSilver)" stroke-width="0.9" stroke-dasharray="4 4" stroke-opacity="0.45" />
+              <path d="M320 12 L323 176 L622 180 L323 184 L320 348 L317 184 L18 180 L317 176 Z" fill="url(#crestSilver)" opacity="0.9" />
+              <g transform="translate(320, 62)">
+                <path d="M0 -30 L6 -6 L30 0 L6 6 L0 30 L-6 6 L-30 0 L-6 -6 Z" fill="url(#crestSilver)" />
+                <polygon points="0,-18 12,0 0,18 -12,0" fill="url(#crestAmethyst)" stroke="#f8f5ff" stroke-width="1.2" />
+              </g>
+              <g transform="translate(320, 298)">
+                <path d="M0 -30 L6 -6 L30 0 L6 6 L0 30 L-6 6 L-30 0 L-6 -6 Z" fill="url(#crestSilver)" />
+                <polygon points="0,-18 12,0 0,18 -12,0" fill="url(#crestAmethyst)" stroke="#f8f5ff" stroke-width="1.2" />
+              </g>
+              <path d="M98 164 L101 177 L114 180 L101 183 L98 196 L95 183 L82 180 L95 177 Z" fill="url(#crestSilver)" opacity="0.92" />
+              <path d="M542 164 L545 177 L558 180 L545 183 L542 196 L539 183 L526 180 L539 177 Z" fill="url(#crestSilver)" opacity="0.92" />
+              <text x="320" y="156" text-anchor="middle" font-family="Cormorant Garamond, Cinzel, serif" font-weight="700" font-style="italic" font-size="74" letter-spacing="8" fill="url(#crestSilver)" stroke="#120c1f" stroke-width="2" paint-order="stroke">Sin</text>
+              <text x="320" y="224" text-anchor="middle" font-family="Cormorant Garamond, Cinzel, serif" font-weight="700" font-size="68" letter-spacing="9" fill="url(#crestSilver)" stroke="#120c1f" stroke-width="2" paint-order="stroke">Sanctuary</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="w-full max-w-2xl px-1 sm:px-2">
+          <div class="boss-divider mb-5 sm:mb-6"></div>
+          <h1 class="text-[17px] sm:text-2xl md:text-[28px] font-bold text-tarnished-100 tracking-[0.04em] sm:tracking-[0.1em] leading-[1.68]">
+            신이 없는 세계, 8개의 부유 대륙
+          </h1>
+          <p class="mt-3.5 sm:mt-4 text-[13px] sm:text-sm text-parchment-300 max-w-xl mx-auto leading-[1.88] tracking-[0.02em]">
+            흩어지는 세계를 붙든 살아있는 닻.<br class="hidden sm:inline" />
+            빼앗지 않고서는 존재할 수 없는, 유예된 파멸의 기록.
+          </p>
+          <div class="boss-divider mt-5 sm:mt-6"></div>
+        </div>
+      </div>
+
+      <!-- 하단 3개 포털 카드 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pb-2">
+        <button type="button" data-portal="codex"
+          class="portal-card elden-frame corner-ornament rounded px-5 py-6 sm:p-6 text-left group hover:border-tarnished-300 transition-all duration-300 md:hover:-translate-y-1">
+          <div class="flex items-center justify-between mb-2 pointer-events-none">
+            <span class="font-cinzel text-[10px] sm:text-[11px] tracking-[0.18em] text-tarnished-400">CHAPTER II · CODEX</span>
+            <span class="text-tarnished-400 group-hover:translate-x-1 transition-transform text-xs">→</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-tarnished-100 group-hover:text-tarnished-200 tracking-[0.04em] pointer-events-none">Ⅱ. 성전 — 세계관</h2>
+          <p class="mt-2 text-[13px] text-parchment-400 leading-[1.78] pointer-events-none">
+            차원의 율법과 인과율, 승천인의 정의, 그리고 마계가 조각난 비극
+          </p>
+        </button>
+
+        <button type="button" data-portal="atlas"
+          class="portal-card elden-frame corner-ornament rounded px-5 py-6 sm:p-6 text-left group hover:border-tarnished-300 transition-all duration-300 md:hover:-translate-y-1">
+          <div class="flex items-center justify-between mb-2 pointer-events-none">
+            <span class="font-cinzel text-[10px] sm:text-[11px] tracking-[0.18em] text-tarnished-400">CHAPTER III · ATLAS</span>
+            <span class="text-tarnished-400 group-hover:translate-x-1 transition-transform text-xs">→</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-tarnished-100 group-hover:text-tarnished-200 tracking-[0.04em] pointer-events-none">Ⅲ. 판도 — 8대륙 지도</h2>
+          <p class="mt-2 text-[13px] text-parchment-400 leading-[1.78] pointer-events-none">
+            중앙 직할령과 일곱 대륙의 영지 상세 판도
+          </p>
+        </button>
+
+        <button type="button" data-portal="roster"
+          class="portal-card elden-frame corner-ornament rounded px-5 py-6 sm:p-6 text-left group hover:border-tarnished-300 transition-all duration-300 md:hover:-translate-y-1">
+          <div class="flex items-center justify-between mb-2 pointer-events-none">
+            <span class="font-cinzel text-[10px] sm:text-[11px] tracking-[0.18em] text-tarnished-400">CHAPTER IV · ROSTER</span>
+            <span class="text-tarnished-400 group-hover:translate-x-1 transition-transform text-xs">→</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-tarnished-100 group-hover:text-tarnished-200 tracking-[0.04em] pointer-events-none">Ⅳ. 명부 — 열두 개의 별</h2>
+          <p class="mt-2 text-[13px] text-parchment-400 leading-[1.78] pointer-events-none">
+            마신, 묵시록의 마왕, 일곱 개의 대죄
+          </p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: Ⅱ. 성전 (CODEX)                                   -->
+    <!-- ========================================================= -->
+    <section id="page-codex" class="page-hidden max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-12 sm:py-11">
+      <div class="text-center mb-7 sm:mb-9">
+        <p class="font-cinzel text-[10px] sm:text-xs tracking-[0.22em] text-tarnished-400 uppercase mb-2">THE SCRIPTURE OF SIN</p>
+        <h2 class="text-xl sm:text-3xl font-bold text-tarnished-100 tracking-[0.05em] leading-snug">Ⅱ. 성전 : 세계의 율법과 마계사</h2>
+        <div class="boss-divider max-w-md mx-auto mt-4 sm:mt-5"></div>
+      </div>
+
+      <!-- 3개 서브 탭 (모바일 2 + 1) -->
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-2 sm:gap-3 mb-7 sm:mb-9">
+        <button type="button" data-codex="law" class="codex-tab min-h-[42px] px-3.5 py-2.5 text-xs sm:text-sm font-bold tracking-[0.04em] rounded border border-tarnished-400 bg-tarnished-900/70 text-tarnished-100 transition whitespace-nowrap">1. 차원과 율법</button>
+        <button type="button" data-codex="causality" class="codex-tab min-h-[42px] px-3.5 py-2.5 text-xs sm:text-sm tracking-[0.04em] rounded border border-tarnished-600/40 bg-obsidian-900/80 text-parchment-400 hover:text-tarnished-200 transition whitespace-nowrap">2. 인과율과 승천인</button>
+        <button type="button" data-codex="history" class="codex-tab col-span-2 sm:col-span-1 min-h-[42px] px-3.5 py-2.5 text-xs sm:text-sm tracking-[0.04em] rounded border border-tarnished-600/40 bg-obsidian-900/80 text-parchment-400 hover:text-tarnished-200 transition whitespace-nowrap">3. 마계의 비극과 현재</button>
+      </div>
+
+      <!-- 탭 1: 차원과 율법 -->
+      <div id="codex-panel-law" class="codex-panel elden-frame corner-ornament rounded px-5 py-6 sm:p-9 space-y-7 sm:space-y-8">
+        <div class="border-b border-tarnished-600/35 pb-6">
+          <span class="font-cinzel text-[10px] sm:text-[11px] tracking-[0.2em] text-tarnished-400 block mb-1.5">PRINCIPLE &amp; DIMENSION</span>
+          <h3 class="text-lg sm:text-xl font-bold text-tarnished-100 tracking-[0.04em]">차원과 세계의 의지</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-4">
+            <div class="p-4 bg-obsidian-950/85 border border-tarnished-600/35 rounded">
+              <h4 class="text-sm font-bold text-tarnished-200 mb-1.5">차원(次元)</h4>
+              <p class="text-[13px] sm:text-sm text-parchment-300 leading-[1.78]">수많은 세계가 속해 있는 거대한 단위.</p>
+            </div>
+            <div class="p-4 bg-obsidian-950/85 border border-tarnished-600/35 rounded">
+              <h4 class="text-sm font-bold text-tarnished-200 mb-1.5">율법(律法)</h4>
+              <p class="text-[13px] sm:text-sm text-parchment-300 leading-[1.78]">차원의 관리자. 마계가 속한 차원의 관리자는 <strong class="text-tarnished-100">‘무관심한 전능’</strong>이라 불린다.</p>
+            </div>
+            <div class="p-4 bg-obsidian-950/85 border border-tarnished-600/35 rounded">
+              <h4 class="text-sm font-bold text-tarnished-200 mb-1.5">세계의 의지(신)</h4>
+              <p class="text-[13px] sm:text-sm text-parchment-300 leading-[1.78]">각 세계를 지탱하는 존재. 신이 죽으면 그 세계는 유지력을 잃고 무너진다.</p>
+            </div>
+            <div class="p-4 bg-obsidian-950/85 border border-tarnished-600/35 rounded">
+              <h4 class="text-sm font-bold text-tarnished-200 mb-1.5">불개입의 원칙</h4>
+              <p class="text-[13px] sm:text-sm text-parchment-300 leading-[1.78]">신은 세계에 직접 개입하거나 생명체를 공격할 수 없다. 침략자가 나타나면 가장 적합한 대리인을 선정해 인과율을 부여할 뿐이며, 한 번 부여한 인과율은 거둘 수 없다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="font-cinzel text-[10px] sm:text-[11px] tracking-[0.2em] text-tarnished-400 block mb-1.5">THE INDIFFERENT ALMIGHTY &amp; NINE SEEKERS</span>
+          <h3 class="text-lg sm:text-xl font-bold text-tarnished-100 tracking-[0.04em]">율법 제정 — 침략과 봉인</h3>
+          <blockquote class="mt-4 p-4 sm:p-5 bg-obsidian-950/90 border-l-2 border-tarnished-400 text-[13px] sm:text-sm text-tarnished-200 italic leading-[1.82]">
+            “상위 세계에서 하위 세계를 침략할 시, 두 세계의 격에 비례하여 가진 인과율을 봉인한다. 하위 세계에서 영향력을 획득해 간섭도를 낮추도록. 또한 하위 세계에서 사망할 경우, 지닌 인과율은 모두 하위 세계로 병합된다.”
+          </blockquote>
+          <ul class="mt-5 space-y-3 text-[13.5px] sm:text-[15px] text-parchment-300 leading-[1.82] list-disc pl-5">
+            <li><strong class="text-tarnished-200">9명의 판관 (NINE SEEKER):</strong> ‘무관심한 전능’이 유랑하며 유희를 즐기는 동안, 영역을 나누어 차원을 감시하는 대리자들.</li>
+            <li><strong class="text-tarnished-200">편법의 소멸:</strong> 과거 인과율을 영구 소멸시켜 봉인을 약화시키는 금기가 존재했다. 천계의 치천사장이 이를 이용하여 마계의 신을 살해한 뒤, 9명의 판관은 만장일치로 <strong class="text-rose-300 font-semibold">그 방법을 영구히 없애버렸다.</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 탭 2: 인과율과 승천인 -->
+      <div id="codex-panel-causality" class="codex-panel hidden elden-frame corner-ornament rounded px-5 py-6 sm:p-9 space-y-7 sm:space-y-8">
+        <div class="border-b border-tarnished-600/35 pb-6">
+          <span class="font-cinzel text-[10px] sm:text-[11px] tracking-[0.2em] text-tarnished-400 block mb-1.5">MEASURE OF AUTHORITY</span>
+          <h3 class="text-lg sm:text-xl font-bold text-tarnished-100 tracking-[0.04em]">인과율(因果律)</h3>
+          <p class="mt-3 text-[13.5px] sm:text-[15px] text-parchment-300 leading-[1.82]">
+            세계를 유지하는 힘이자 세계에 끼칠 수 있는 영향력, 곧 <strong class="text-tarnished-200">무력과 격(格)의 척도</strong>. 일정 이상의 격을 쌓아야만 세계의 경계를 넘나들 수 있다.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mt-5">
+            <div class="p-4 sm:p-5 bg-crimson-900/25 border border-crimson-700/60 rounded">
+              <h4 class="text-sm font-bold text-rose-300 mb-1.5">◆ 악성향 인과율</h4>
+              <p class="text-[13px] sm:text-sm text-parchment-300 leading-[1.78]">명성, 공포, 살생, 절망, 약탈 등 질서와 타자를 유린해 얻는 힘</p>
+            </div>
+            <div class="p-4 sm:p-5 bg-tarnished-900/30 border border-tarnished-500/50 rounded">
+              <h4 class="text-sm font-bold text-tarnished-200 mb-1.5">◇ 선성향 인과율</h4>
+              <p class="text-[13px] sm:text-sm text-parchment-300 leading-[1.78]">명성, 경외, 구명, 헌신, 정화 등 생명과 세계를 수호해 얻는 힘</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="font-cinzel text-[10px] sm:text-[11px] tracking-[0.2em] text-tarnished-400 block mb-1.5">THE ASCENDED</span>
+          <h3 class="text-lg sm:text-xl font-bold text-tarnished-100 tracking-[0.04em]">승천인(昇天人)</h3>
+          <div class="mt-4 p-4 sm:p-5 bg-obsidian-950/85 border border-tarnished-600/35 rounded space-y-2.5">
+            <p class="text-[13.5px] sm:text-[15px] text-parchment-300 leading-[1.82]">
+              마도·검술·정신적 경지 등 한 분야의 극한에 도달해, 스스로 격을 쌓고 세계의 경계를 넘을 자격을 얻은 자.
+            </p>
+            <p class="text-[13.5px] sm:text-[15px] text-parchment-300 leading-[1.82]">
+              대다수가 인간이다. 태생적 한계로 타 종족보다 평균적인 저점은 낮으나, 극히 드물게 압도적인 잠재력을 지닌 개체가 존재하기 때문이다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 탭 3: 마계의 비극과 현재 -->
+      <div id="codex-panel-history" class="codex-panel hidden elden-frame corner-ornament rounded px-5 py-6 sm:p-9 space-y-6">
+        <div class="border-b border-tarnished-600/35 pb-5">
+          <span class="font-cinzel text-[10px] sm:text-[11px] tracking-[0.2em] text-tarnished-400 block mb-1.5">CHRONICLE OF THE SHATTERED REALM</span>
+          <h3 class="text-lg sm:text-xl font-bold text-tarnished-100 tracking-[0.04em]">마계의 비극과 현재</h3>
+        </div>
+
+        <div class="p-4 sm:p-5 bg-crimson-900/20 border border-tarnished-400/50 rounded">
+          <span class="font-cinzel text-[10px] sm:text-[11px] tracking-[0.2em] text-tarnished-300 block mb-1.5">CURRENT STATE · 현재의 마계</span>
+          <p class="text-[13.5px] sm:text-[15px] text-tarnished-100 leading-[1.82]">
+            신이 죽고 여덟 개로 조각난 부유 대륙. 다른 세계에서 인과율을 강탈해 오는 것만으로 존속할 수 있다. 마신과 칠죄종은 대륙이 흩어지지 않게 붙드는 <strong class="text-tarnished-200">‘살아있는 닻’</strong>이기에 이계 원정에 나설 수 없다.
+          </p>
+        </div>
+
+        <ol class="space-y-4 sm:space-y-5 text-[13.5px] sm:text-[15px] text-parchment-300 leading-[1.82]">
+          <li class="pl-3.5 sm:pl-4 border-l-2 border-tarnished-600/60">
+            <strong class="text-tarnished-200 block text-xs sm:text-sm tracking-[0.04em] mb-1">1. 내란의 시대</strong>
+            통치자 없는 무분별한 살의와 분쟁의 땅.
+          </li>
+          <li class="pl-3.5 sm:pl-4 border-l-2 border-tarnished-600/70">
+            <strong class="text-tarnished-200 block text-xs sm:text-sm tracking-[0.04em] mb-1">2. 천계의 침공</strong>
+            극단주의자들의 집권이 시작된 천계의 새 치천사장이 ‘차원정화 정책’을 선포하고 마계를 첫 표적으로 삼았다.
+          </li>
+          <li class="pl-3.5 sm:pl-4 border-l-2 border-crimson-700">
+            <strong class="text-rose-300 block text-xs sm:text-sm tracking-[0.04em] mb-1">3. 신의 죽음과 분열</strong>
+            봉인을 태우는 금기를 감행한 기습에 마계의 신이 살해당했다. 유지력을 잃은 대륙은 중앙 본토와 7개의 부유 대륙으로 조각났다.
+          </li>
+          <li class="pl-3.5 sm:pl-4 border-l-2 border-tarnished-400">
+            <strong class="text-tarnished-200 block text-xs sm:text-sm tracking-[0.04em] mb-1">4. 아스타르테의 규합</strong>
+            멸망 직전의 혼돈에서 <strong class="text-tarnished-100">아스타르테</strong>가 마족들을 무력으로 규합했다. 중앙에 자리 잡은 그녀는 7대륙에 강자들을 봉했고, 이들의 인과율이 공명하며 대륙이 멈췄다. 이들을 상징하는 죄업은 곧 <strong class="text-tarnished-200">‘일곱 개의 대죄’</strong>가 되었다.
+          </li>
+          <li class="pl-3.5 sm:pl-4 border-l-2 border-tarnished-500">
+            <strong class="text-tarnished-200 block text-xs sm:text-sm tracking-[0.04em] mb-1">5. 종말의 4기사</strong>
+            수명이 얼마 남지 않았던 아스타르테는 자리를 비울 수 없는 칠죄종 대신 4명의 침략자를 선별해 <strong class="text-tarnished-200">‘종말의 4기사’</strong>라 명명했다.
+          </li>
+          <li class="pl-3.5 sm:pl-4 border-l-2 border-tarnished-500">
+            <strong class="text-tarnished-200 block text-xs sm:text-sm tracking-[0.04em] mb-1">6. 3대 권력의 정립</strong>
+            <div class="space-y-2">
+              <p>아스타르테 사후, 칠죄종 중 가장 강했던 이가 그 과업을 잇고 빈자리에 충직한 심복을 앉혀 대륙의 결속이 유지되었다.</p>
+              <p>취약한 권력 기반을 다지고 분열이 습성인 마족들을 통제하기 위해, 아스타르테를 ‘최초의 마신’으로 추대하며 우상화했다.</p>
+              <p>동시에 그 정통성을 잇는 제1통치자의 호칭을 ‘마신’으로 선포했고, 종말의 4기사에게는 ‘묵시록의 마왕’이라는 칭호를, 칠죄종에게는 ‘대공’ 작위를 내렸다.</p>
+            </div>
+          </li>
+          <li class="pl-3.5 sm:pl-4 border-l-2 border-crimson-600">
+            <strong class="text-rose-300 block text-xs sm:text-sm tracking-[0.04em] mb-1">7. 현재 — 혼돈의 시대</strong>
+            시대에 아슬아슬한 평화가 찾아온다면 그것은 구원이 아니라 유예된 파멸에 가깝다. 마계는 이계의 비명을 양분 삼아 숨을 연명하고, 어리석은 이들은 반란을 꿈꾸거나 내전을 벌인다. 신이 없는 세계는 모래 위에 쌓아올린 성처럼 기형적인 균형을 이어나가고 있다.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: Ⅲ. 판도 (ATLAS)                                   -->
+    <!-- ========================================================= -->
+    <section id="page-atlas" class="page-hidden max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-12 sm:py-10">
+      <div class="text-center mb-6 sm:mb-8">
+        <p class="font-cinzel text-[10px] sm:text-xs tracking-[0.22em] text-tarnished-400 uppercase mb-2">EIGHT FLOATING CONTINENTS</p>
+        <h2 class="text-xl sm:text-3xl font-bold text-tarnished-100 tracking-[0.05em] leading-snug">Ⅲ. 판도 : 조각난 여덟 대륙</h2>
+        <div class="boss-divider max-w-md mx-auto mt-4 sm:mt-5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-start">
+        <!-- 좌측: 16:9 8대륙 부유 지도 -->
+        <div class="lg:col-span-7 elden-frame corner-ornament rounded p-3 sm:p-5">
+          <div id="map-viewport" class="relative w-full aspect-[16/9] bg-obsidian-950 border border-tarnished-600/40 rounded overflow-hidden select-none">
+            <img id="custom-map-img" src="sinsanctuary2.png" alt="마계 8대륙 지도"
+              onerror="this.onerror=null; this.classList.add('hidden'); var fb=document.getElementById('default-map-svg'); if(fb) fb.classList.remove('hidden');"
+              class="w-full h-full object-contain block pointer-events-none" />
+
+            <!-- 고화질 폴백 SVG 8대륙 부유 지도 -->
+            <svg id="default-map-svg" viewBox="0 0 800 450" class="hidden w-full h-full block pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="abyssSky" cx="50%" cy="46%" r="65%">
+                  <stop offset="0%" stop-color="#221738" />
+                  <stop offset="48%" stop-color="#110c1e" />
+                  <stop offset="100%" stop-color="#050409" />
+                </radialGradient>
+                <radialGradient id="nebulaPurple" cx="50%" cy="22%" r="32%">
+                  <stop offset="0%" stop-color="#7e22ce" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="#7e22ce" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="nebulaTeal" cx="50%" cy="46%" r="28%">
+                  <stop offset="0%" stop-color="#005950" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#005950" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <rect width="800" height="450" fill="url(#abyssSky)" />
+              <rect width="800" height="450" fill="url(#nebulaPurple)" />
+              <rect width="800" height="450" fill="url(#nebulaTeal)" />
+
+              <!-- 연결 지맥 -->
+              <g stroke="#c8a86b" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.34">
+                <line x1="400" y1="187" x2="400" y2="65" />
+                <line x1="400" y1="187" x2="576" y2="119" />
+                <line x1="400" y1="187" x2="644" y2="223" />
+                <line x1="400" y1="187" x2="536" y2="324" />
+                <line x1="400" y1="187" x2="312" y2="331" />
+                <line x1="400" y1="187" x2="180" y2="227" />
+                <line x1="400" y1="187" x2="244" y2="122" />
+              </g>
+
+              <rect x="10" y="10" width="780" height="430" fill="none" stroke="#c8a86b" stroke-width="0.9" stroke-opacity="0.35" />
+
+              <!-- 교만 (50%, 14.5% -> 400, 65) -->
+              <g>
+                <polygon points="330,74 358,48 400,32 442,48 470,74 446,98 400,108 354,98" fill="#231018" stroke="#9E2A3B" stroke-width="1.5" />
+                <text x="400" y="96" text-anchor="middle" fill="#f5ebd6" font-size="13" font-weight="700" font-family="Noto Serif KR, serif">교만</text>
+              </g>
+              <!-- 나태 (30.5%, 27% -> 244, 122) -->
+              <g>
+                <polygon points="182,130 212,102 244,92 282,106 306,130 278,154 244,162 206,152" fill="#17191f" stroke="#8A8F99" stroke-width="1.4" />
+                <text x="244" y="150" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="Noto Serif KR, serif">나태</text>
+              </g>
+              <!-- 탐욕 (72%, 26.5% -> 576, 119) -->
+              <g>
+                <polygon points="512,128 544,98 576,90 612,102 640,128 612,154 576,160 540,150" fill="#271d1b" stroke="#DFB8B0" stroke-width="1.4" />
+                <text x="576" y="148" text-anchor="middle" fill="#f8e8e4" font-size="13" font-weight="700" font-family="Noto Serif KR, serif">탐욕</text>
+              </g>
+              <!-- 분노 (22.5%, 50.5% -> 180, 227) -->
+              <g>
+                <polygon points="108,234 142,202 180,192 218,204 252,234 220,264 180,272 138,262" fill="#121116" stroke="#858091" stroke-width="1.5" />
+                <text x="180" y="258" text-anchor="middle" fill="#e5e2ea" font-size="13" font-weight="700" font-family="Noto Serif KR, serif">분노</text>
+              </g>
+              <!-- 색욕 (80.5%, 49.5% -> 644, 223) -->
+              <g>
+                <polygon points="574,230 606,198 644,188 682,200 714,230 682,260 644,268 604,258" fill="#1f1426" stroke="#7A5BA8" stroke-width="1.5" />
+                <text x="644" y="254" text-anchor="middle" fill="#f3e8ff" font-size="13" font-weight="700" font-family="Noto Serif KR, serif">색욕</text>
+              </g>
+              <!-- 중앙 직할령 (50%, 41.5% -> 400, 187) -->
+              <g>
+                <ellipse cx="400" cy="196" rx="88" ry="42" fill="#082420" fill-opacity="0.72" stroke="#5aa89a" stroke-width="1.5" />
+                <ellipse cx="400" cy="196" rx="74" ry="33" fill="none" stroke="#c8a86b" stroke-width="0.9" stroke-dasharray="4 4" stroke-opacity="0.65" />
+                <rect x="352" y="210" width="96" height="24" rx="4" fill="#070a0a" fill-opacity="0.9" stroke="#5aa89a" stroke-width="0.9" />
+                <text x="400" y="227" text-anchor="middle" fill="#f5ebd6" font-size="13" font-weight="700" font-family="Noto Serif KR, serif">중앙 직할령</text>
+              </g>
+              <!-- 탐식 (39%, 73.5% -> 312, 331) -->
+              <g>
+                <polygon points="242,338 274,306 312,296 350,308 382,338 350,368 312,376 272,366" fill="#121d2b" stroke="#355C8A" stroke-width="1.5" />
+                <text x="312" y="362" text-anchor="middle" fill="#dbeafe" font-size="13" font-weight="700" font-family="Noto Serif KR, serif">탐식</text>
+              </g>
+              <!-- 질투 (67%, 72% -> 536, 324) -->
+              <g>
+                <polygon points="468,332 498,300 536,290 574,302 604,332 574,362 536,370 496,360" fill="#112118" stroke="#467B5A" stroke-width="1.5" />
+                <text x="536" y="356" text-anchor="middle" fill="#d1fae5" font-size="13" font-weight="700" font-family="Noto Serif KR, serif">질투</text>
+              </g>
+              <!-- 나침반 -->
+              <g transform="translate(744, 58)" opacity="0.8">
+                <path d="M0 -26 L3.5 -5 L24 0 L3.5 5 L0 26 L-3.5 5 L-24 0 L-3.5 -5 Z" fill="#e6d3ad" />
+                <circle cx="0" cy="0" r="3.5" fill="#0b0a0f" stroke="#f5ebd6" stroke-width="1" />
+              </g>
+              <!-- 타이틀 -->
+              <g transform="translate(72, 396)">
+                <text x="0" y="0" text-anchor="middle" fill="#f5ebd6" font-size="20" font-weight="700" font-family="Noto Serif KR, serif" letter-spacing="4">마계</text>
+                <text x="0" y="18" text-anchor="middle" fill="#c8a86b" font-size="10.5" font-family="Noto Serif KR, serif" letter-spacing="2">魔界</text>
+              </g>
+            </svg>
+
+            <!-- 8개 대륙 축복 룬 핫스팟 -->
+            <button type="button" data-pin="중앙 직할령" title="중앙 직할령 · 엔프로시아" aria-label="중앙 직할령" style="left:50%; top:41.5%;" class="region-pin -translate-x-1/2 -translate-y-1/2 absolute w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center focus:outline-none group">
+              <span class="pin-gem grace-rune grace-rune-active w-5 h-5 sm:w-6 sm:h-6 border-[1.5px] group-hover:scale-125" style="border-color:#5aa89a;"></span>
+            </button>
+            <button type="button" data-pin="교만" title="교만 · 로젠크로네" aria-label="교만" style="left:50%; top:14.5%;" class="region-pin -translate-x-1/2 -translate-y-1/2 absolute w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center focus:outline-none group">
+              <span class="pin-gem grace-rune w-4 h-4 sm:w-5 sm:h-5 border-[1.5px] group-hover:scale-125" style="border-color:#9E2A3B;"></span>
+            </button>
+            <button type="button" data-pin="탐욕" title="탐욕 · 벨로아르" aria-label="탐욕" style="left:72%; top:26.5%;" class="region-pin -translate-x-1/2 -translate-y-1/2 absolute w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center focus:outline-none group">
+              <span class="pin-gem grace-rune w-4 h-4 sm:w-5 sm:h-5 border-[1.5px] group-hover:scale-125" style="border-color:#DFB8B0;"></span>
+            </button>
+            <button type="button" data-pin="색욕" title="색욕 · 녹스테리아" aria-label="색욕" style="left:80.5%; top:49.5%;" class="region-pin -translate-x-1/2 -translate-y-1/2 absolute w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center focus:outline-none group">
+              <span class="pin-gem grace-rune w-4 h-4 sm:w-5 sm:h-5 border-[1.5px] group-hover:scale-125" style="border-color:#7A5BA8;"></span>
+            </button>
+            <button type="button" data-pin="질투" title="질투" aria-label="질투" style="left:67%; top:72%;" class="region-pin -translate-x-1/2 -translate-y-1/2 absolute w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center focus:outline-none group">
+              <span class="pin-gem grace-rune w-4 h-4 sm:w-5 sm:h-5 border-[1.5px] group-hover:scale-125" style="border-color:#467B5A;"></span>
+            </button>
+            <button type="button" data-pin="탐식" title="탐식 · 아비스포라" aria-label="탐식" style="left:39%; top:73.5%;" class="region-pin -translate-x-1/2 -translate-y-1/2 absolute w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center focus:outline-none group">
+              <span class="pin-gem grace-rune w-4 h-4 sm:w-5 sm:h-5 border-[1.5px] group-hover:scale-125" style="border-color:#355C8A;"></span>
+            </button>
+            <button type="button" data-pin="분노" title="분노 · 카르미네아" aria-label="분노" style="left:22.5%; top:50.5%;" class="region-pin -translate-x-1/2 -translate-y-1/2 absolute w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center focus:outline-none group">
+              <span class="pin-gem grace-rune w-4 h-4 sm:w-5 sm:h-5 border-[1.5px] group-hover:scale-125" style="border-color:#858091;"></span>
+            </button>
+            <button type="button" data-pin="나태" title="나태 · 아라네아" aria-label="나태" style="left:30.5%; top:27%;" class="region-pin -translate-x-1/2 -translate-y-1/2 absolute w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center focus:outline-none group">
+              <span class="pin-gem grace-rune w-4 h-4 sm:w-5 sm:h-5 border-[1.5px] group-hover:scale-125" style="border-color:#8A8F99;"></span>
+            </button>
+          </div>
+
+          <div class="mt-3.5 sm:mt-4 flex flex-wrap gap-1.5 sm:gap-2 justify-center px-0.5 pb-1">
+            <button type="button" data-region-btn="중앙 직할령" class="region-quick-btn w-full sm:w-auto min-h-[38px] px-3 py-1.5 text-xs font-bold bg-tarnished-900/70 border border-tarnished-400 text-tarnished-100 rounded transition whitespace-nowrap">중앙 직할령</button>
+            <button type="button" data-region-btn="교만" class="region-quick-btn min-h-[38px] min-w-[64px] px-3 py-1.5 text-xs bg-obsidian-900 hover:bg-tarnished-900/50 border border-tarnished-600/40 text-parchment-300 rounded transition whitespace-nowrap">교만</button>
+            <button type="button" data-region-btn="탐욕" class="region-quick-btn min-h-[38px] min-w-[64px] px-3 py-1.5 text-xs bg-obsidian-900 hover:bg-tarnished-900/50 border border-tarnished-600/40 text-parchment-300 rounded transition whitespace-nowrap">탐욕</button>
+            <button type="button" data-region-btn="색욕" class="region-quick-btn min-h-[38px] min-w-[64px] px-3 py-1.5 text-xs bg-obsidian-900 hover:bg-tarnished-900/50 border border-tarnished-600/40 text-parchment-300 rounded transition whitespace-nowrap">색욕</button>
+            <button type="button" data-region-btn="질투" class="region-quick-btn min-h-[38px] min-w-[64px] px-3 py-1.5 text-xs bg-obsidian-900 hover:bg-tarnished-900/50 border border-tarnished-600/40 text-parchment-300 rounded transition whitespace-nowrap">질투</button>
+            <button type="button" data-region-btn="탐식" class="region-quick-btn min-h-[38px] min-w-[64px] px-3 py-1.5 text-xs bg-obsidian-900 hover:bg-tarnished-900/50 border border-tarnished-600/40 text-parchment-300 rounded transition whitespace-nowrap">탐식</button>
+            <button type="button" data-region-btn="분노" class="region-quick-btn min-h-[38px] min-w-[64px] px-3 py-1.5 text-xs bg-obsidian-900 hover:bg-tarnished-900/50 border border-tarnished-600/40 text-parchment-300 rounded transition whitespace-nowrap">분노</button>
+            <button type="button" data-region-btn="나태" class="region-quick-btn min-h-[38px] min-w-[64px] px-3 py-1.5 text-xs bg-obsidian-900 hover:bg-tarnished-900/50 border border-tarnished-600/40 text-parchment-300 rounded transition whitespace-nowrap">나태</button>
+          </div>
+        </div>
+
+        <!-- 우측: 선택 영지 정보 -->
+        <div class="lg:col-span-5 elden-frame corner-ornament rounded px-5 py-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span id="atlas-region-en" class="font-cinzel text-[10px] sm:text-[11px] tracking-[0.2em] text-tarnished-400 uppercase">CENTRAL CITADEL</span>
+              <span id="atlas-region-badge" class="px-2.5 py-0.5 text-[11px] bg-tarnished-900/80 border border-tarnished-400/60 text-tarnished-200 rounded">제1통치자 · 마신</span>
+            </div>
+            <h3 id="atlas-region-title" class="text-xl sm:text-2xl font-bold text-tarnished-100 tracking-[0.05em]">중앙 직할령, 엔프로시아</h3>
+            <p id="atlas-region-subtitle" class="text-xs sm:text-[13px] text-tarnished-400 mt-1.5">바람이 멎은 대륙의 심장 · 석상의 옥좌</p>
+
+            <div class="boss-divider my-4 sm:my-5"></div>
+
+            <p id="atlas-region-desc" class="text-[13.5px] sm:text-sm text-parchment-300 leading-[1.82] whitespace-pre-line">
+              최초의 마신 아스타르테가 깃발을 꽂은 이래 대대로 마신이 다스려 온 마계의 중심 대륙이다. 수도 엔프로시아의 흑요석 옥좌에는 3대 마신이 살아 있는 닻으로 앉아, 일곱 대공과 인과율로 공명하며 흩어지려는 대륙들을 붙들고 있다. 바람조차 불지 않는 이 땅에서는 옥좌에 가까워질수록 모든 의지가 가라앉는다.
+            </p>
+
+            <div class="mt-5 p-4 bg-obsidian-950/85 border border-tarnished-600/35 rounded space-y-2.5 text-xs">
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                <span class="text-parchment-400 shrink-0">지배 작위</span>
+                <span id="atlas-region-ruler" class="text-tarnished-200 font-semibold sm:text-right">마신 · 묵시록의 마왕</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-1 pt-2 border-t border-tarnished-600/20">
+                <span class="text-parchment-400 shrink-0">영지 특성</span>
+                <span id="atlas-region-trait" class="text-parchment-300 sm:text-right">의지가 가라앉는 정적의 땅</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="atlas-filter-btn"
+            class="mt-6 w-full min-h-[46px] py-3 bg-gradient-to-r from-tarnished-900 via-tarnished-800 to-tarnished-900 hover:from-tarnished-800 hover:to-tarnished-800 border border-tarnished-400 text-tarnished-100 font-bold text-xs sm:text-sm tracking-[0.1em] rounded transition">
+            소속 인물 보기 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 4: Ⅳ. 명부 (ROSTER — 열두 개의 별)                    -->
+    <!-- ========================================================= -->
+    <section id="page-roster" class="page-hidden max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-12 sm:py-10">
+      <div class="text-center mb-7 sm:mb-9">
+        <p class="font-cinzel text-[10px] sm:text-xs tracking-[0.22em] text-tarnished-400 uppercase mb-2">TWELVE STARS OF THE ABYSS</p>
+        <h2 class="text-xl sm:text-3xl font-bold text-tarnished-100 tracking-[0.05em] leading-snug">Ⅳ. 명부 : 열두 개의 별</h2>
+        <div class="boss-divider max-w-md mx-auto mt-4 sm:mt-5"></div>
+      </div>
+
+      <!-- 검색 · 보기 전환 · 작위 · 영지 통합 필터 바 -->
+      <div class="elden-frame rounded p-3.5 sm:p-5 mb-5 sm:mb-6 space-y-3.5">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+          <div class="relative flex-1 min-w-0">
+            <svg class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-tarnished-400/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input type="text" id="roster-search-input" placeholder="" aria-label="명부 검색"
+              class="w-full min-h-[42px] pl-9 pr-9 py-2 bg-obsidian-950 border border-tarnished-600/50 rounded text-base sm:text-xs text-parchment-100 placeholder:text-parchment-600 focus:outline-none focus:border-tarnished-300 transition" />
+            <button type="button" id="roster-search-clear" aria-label="검색어 지우기"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded text-parchment-400 hover:text-tarnished-100 hover:bg-obsidian-800 transition">✕</button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:inline-flex shrink-0 p-1 bg-obsidian-950 border border-tarnished-600/45 rounded gap-1" role="group" aria-label="보기 방식 선택">
+            <button type="button" data-view-mode="card" class="view-mode-btn min-h-[34px] px-3 py-1.5 rounded text-xs font-bold flex items-center justify-center gap-1.5 bg-tarnished-900/85 border border-tarnished-400 text-tarnished-100 transition whitespace-nowrap">카드</button>
+            <button type="button" data-view-mode="list" class="view-mode-btn min-h-[34px] px-3 py-1.5 rounded text-xs flex items-center justify-center gap-1.5 border border-transparent text-parchment-400 hover:text-tarnished-200 transition whitespace-nowrap">목록</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+          <button type="button" data-faction-filter="ALL" class="faction-filter-btn min-h-[38px] px-3 py-1.5 text-xs font-bold bg-tarnished-900/80 border border-tarnished-400 text-tarnished-100 rounded transition whitespace-nowrap">전체 (12)</button>
+          <button type="button" data-faction-filter="마신" class="faction-filter-btn min-h-[38px] px-3 py-1.5 text-xs bg-obsidian-900 border border-tarnished-600/40 text-parchment-400 hover:text-tarnished-200 rounded transition whitespace-nowrap">마신 (1)</button>
+          <button type="button" data-faction-filter="묵시록의 마왕" class="faction-filter-btn min-h-[38px] px-3 py-1.5 text-xs bg-obsidian-900 border border-tarnished-600/40 text-parchment-400 hover:text-tarnished-200 rounded transition whitespace-nowrap">묵시록의 마왕 (4)</button>
+          <button type="button" data-faction-filter="칠죄종" class="faction-filter-btn min-h-[38px] px-3 py-1.5 text-xs bg-obsidian-900 border border-tarnished-600/40 text-parchment-400 hover:text-tarnished-200 rounded transition whitespace-nowrap">칠죄종 (7)</button>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto sm:flex-wrap no-scrollbar pt-1 -mx-1 px-1 pb-0.5" role="group" aria-label="영지 필터">
+          <button type="button" data-region-chip="ALL" class="region-chip shrink-0 min-h-[32px] px-2.5 py-1 text-[11px] font-bold bg-tarnished-900/75 border border-tarnished-400 text-tarnished-100 rounded-full inline-flex items-center gap-1.5 transition whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-tarnished-300 pointer-events-none"></span>전체 대륙</button>
+          <button type="button" data-region-chip="중앙 직할령" class="region-chip shrink-0 min-h-[32px] px-2.5 py-1 text-[11px] bg-obsidian-950 border border-tarnished-600/40 text-parchment-300 hover:border-tarnished-400/70 rounded-full inline-flex items-center gap-1.5 transition whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-[#005950] border border-[#5aa89a] pointer-events-none"></span>중앙 직할령</button>
+          <button type="button" data-region-chip="교만" class="region-chip shrink-0 min-h-[32px] px-2.5 py-1 text-[11px] bg-obsidian-950 border border-tarnished-600/40 text-parchment-300 hover:border-tarnished-400/70 rounded-full inline-flex items-center gap-1.5 transition whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-[#9E2A3B] pointer-events-none"></span>교만</button>
+          <button type="button" data-region-chip="탐욕" class="region-chip shrink-0 min-h-[32px] px-2.5 py-1 text-[11px] bg-obsidian-950 border border-tarnished-600/40 text-parchment-300 hover:border-tarnished-400/70 rounded-full inline-flex items-center gap-1.5 transition whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-[#DFB8B0] pointer-events-none"></span>탐욕</button>
+          <button type="button" data-region-chip="색욕" class="region-chip shrink-0 min-h-[32px] px-2.5 py-1 text-[11px] bg-obsidian-950 border border-tarnished-600/40 text-parchment-300 hover:border-tarnished-400/70 rounded-full inline-flex items-center gap-1.5 transition whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-[#7A5BA8] pointer-events-none"></span>색욕</button>
+          <button type="button" data-region-chip="질투" class="region-chip shrink-0 min-h-[32px] px-2.5 py-1 text-[11px] bg-obsidian-950 border border-tarnished-600/40 text-parchment-300 hover:border-tarnished-400/70 rounded-full inline-flex items-center gap-1.5 transition whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-[#467B5A] pointer-events-none"></span>질투</button>
+          <button type="button" data-region-chip="탐식" class="region-chip shrink-0 min-h-[32px] px-2.5 py-1 text-[11px] bg-obsidian-950 border border-tarnished-600/40 text-parchment-300 hover:border-tarnished-400/70 rounded-full inline-flex items-center gap-1.5 transition whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-[#355C8A] pointer-events-none"></span>탐식</button>
+          <button type="button" data-region-chip="분노" class="region-chip shrink-0 min-h-[32px] px-2.5 py-1 text-[11px] bg-obsidian-950 border border-tarnished-600/40 text-parchment-300 hover:border-tarnished-400/70 rounded-full inline-flex items-center gap-1.5 transition whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-[#17161B] border border-[#858091] pointer-events-none"></span>분노</button>
+          <button type="button" data-region-chip="나태" class="region-chip shrink-0 min-h-[32px] px-2.5 py-1 text-[11px] bg-obsidian-950 border border-tarnished-600/40 text-parchment-300 hover:border-tarnished-400/70 rounded-full inline-flex items-center gap-1.5 transition whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-[#8A8F99] pointer-events-none"></span>나태</button>
+        </div>
+      </div>
+
+      <!-- 활성 필터 요약 바 -->
+      <div id="roster-filter-info" class="hidden items-center justify-between gap-2 mb-4 px-1 text-xs">
+        <span id="roster-filter-count" class="text-tarnished-300 font-semibold">검색 결과 0명</span>
+        <button type="button" id="roster-reset-filters-btn" class="px-2.5 py-1 rounded border border-tarnished-600/50 bg-obsidian-900 hover:border-tarnished-300 text-parchment-300 hover:text-tarnished-100 transition">필터 초기화 ↺</button>
+      </div>
+
+      <!-- 카드 / 목록 렌더링 영역 -->
+      <div id="roster-container" class="space-y-8 sm:space-y-10"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: 캐릭터 상세 모달                                  -->
+  <!-- ========================================================= -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="elden-frame corner-ornament rounded max-w-2xl w-full max-h-[90dvh] flex flex-col overflow-hidden">
+      <div id="detail-top-bar" class="h-[3px] w-full shrink-0"></div>
+
+      <!-- 상단 고정 헤더 -->
+      <div class="shrink-0 px-4 pt-4 pb-3 sm:px-6 sm:pt-5 sm:pb-3.5 border-b border-tarnished-600/40 bg-obsidian-950/85">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1.5">
+              <span id="detail-faction-badge" class="px-2 py-0.5 text-[10px] sm:text-[11px] font-bold border rounded">마신</span>
+              <span id="detail-region-badge" class="px-2 py-0.5 text-[10px] sm:text-[11px] bg-obsidian-950 border border-tarnished-600/50 text-parchment-300 rounded">중앙 직할령</span>
+              <span id="detail-counter" class="ml-auto font-cinzel text-[11px] tracking-wider text-tarnished-400 shrink-0">1 / 12</span>
+            </div>
+            <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+              <h3 id="detail-name" class="text-lg sm:text-2xl font-bold text-tarnished-100 tracking-[0.03em] break-words leading-snug">데몬</h3>
+              <span id="detail-en-name" class="font-cinzel text-xs sm:text-sm tracking-[0.14em] text-tarnished-400/90">Demon</span>
+            </div>
+            <p id="detail-epithet" class="text-[11px] sm:text-sm text-tarnished-400 mt-0.5">제1통치자 · 현 마신</p>
+          </div>
+          <button type="button" id="detail-close-btn" aria-label="닫기" class="w-9 h-9 border border-tarnished-600/60 hover:border-tarnished-300 text-parchment-300 rounded flex items-center justify-center shrink-0">✕</button>
+        </div>
+
+        <!-- 퀵 점프 스크롤 스트립 -->
+        <div id="detail-quick-jump" class="quick-jump-strip mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="명부 빠른 이동"></div>
+      </div>
+
+      <!-- 중앙 스크롤 본문 (좌우 스와이프 지원) -->
+      <div id="detail-swipe-area" class="flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6 sm:py-6">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6">
+          <div class="sm:col-span-5">
+            <div id="detail-portrait-box" class="aspect-[3/4] w-full max-w-[220px] sm:max-w-none mx-auto bg-obsidian-950 border border-tarnished-500/50 rounded overflow-hidden flex items-center justify-center"></div>
+            <div class="mt-3 p-2.5 bg-obsidian-950/90 border border-tarnished-600/35 rounded space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-parchment-400 shrink-0">제작자</span>
+                <span id="detail-owner" class="text-tarnished-200 font-semibold truncate">레모나르도 님</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-tarnished-600/20">
+                <span class="text-parchment-400 shrink-0">상징색</span>
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span id="detail-color-swatch" class="w-3.5 h-3.5 rounded-[3px] shrink-0"></span>
+                  <span id="detail-color-name" class="text-tarnished-100 font-semibold truncate">비리디안</span>
+                  <span id="detail-color-hex" class="font-cinzel text-[10px] text-parchment-400 shrink-0">#005950</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sm:col-span-7 flex flex-col justify-center space-y-5">
+            <blockquote id="detail-quote" class="p-3.5 sm:p-4 bg-obsidian-950/90 border-l-2 border-tarnished-400 text-[13px] sm:text-sm text-tarnished-200 italic leading-[1.82] whitespace-pre-line"></blockquote>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 고정 액션 바 -->
+      <div class="shrink-0 px-3.5 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-3.5 border-t border-tarnished-600/40 bg-obsidian-950/95 space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="detail-prev-btn" class="min-h-[42px] px-3 py-2 bg-obsidian-900 hover:bg-obsidian-800 border border-tarnished-600/50 hover:border-tarnished-300 text-tarnished-100 text-xs font-bold rounded flex items-center justify-center gap-1.5 transition disabled:opacity-40 disabled:pointer-events-none">
+            <span>←</span>
+            <span id="detail-prev-label" class="truncate">이전</span>
+          </button>
+          <button type="button" id="detail-next-btn" class="min-h-[42px] px-3 py-2 bg-obsidian-900 hover:bg-obsidian-800 border border-tarnished-600/50 hover:border-tarnished-300 text-tarnished-100 text-xs font-bold rounded flex items-center justify-center gap-1.5 transition disabled:opacity-40 disabled:pointer-events-none">
+            <span id="detail-next-label" class="truncate">다음</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-center">
+          <button type="button" id="detail-atlas-btn" class="w-full min-h-[38px] px-4 py-2 bg-obsidian-900 hover:bg-obsidian-800 border border-tarnished-600/45 hover:border-tarnished-300 text-parchment-200 hover:text-tarnished-100 text-xs font-semibold rounded transition">판도에서 보기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: 인물 등록 / 정보 수정 모달                        -->
+  <!-- ========================================================= -->
+  <div id="register-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="elden-frame corner-ornament rounded max-w-lg w-full max-h-[88dvh] overflow-y-auto overscroll-contain px-5 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-8">
+      <div class="flex items-center justify-between gap-3 border-b border-tarnished-600/40 pb-4 mb-5">
+        <div>
+          <p id="register-modal-sub" class="font-cinzel text-[10px] tracking-[0.22em] text-tarnished-400">INSCRIBE NEW STAR</p>
+          <h3 id="register-modal-title" class="text-lg sm:text-xl font-bold text-tarnished-100 mt-0.5">새 별의 기록 등록</h3>
+        </div>
+        <button type="button" id="register-close-btn" aria-label="닫기" class="w-9 h-9 border border-tarnished-600/60 hover:border-tarnished-300 text-parchment-300 rounded flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <form id="register-form" class="space-y-4 text-[13px] sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="reg-name" class="block text-tarnished-300 mb-1.5">캐릭터 이름 *</label>
+            <input type="text" id="reg-name" required placeholder="예: 데몬"
+              class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-tarnished-600/50 rounded text-base sm:text-sm text-parchment-100 focus:outline-none focus:border-tarnished-300" />
+          </div>
+          <div>
+            <label for="reg-en-name" class="block text-tarnished-300 mb-1.5">영문명</label>
+            <input type="text" id="reg-en-name" placeholder="예: Demon"
+              class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-tarnished-600/50 rounded text-base sm:text-sm text-parchment-100 focus:outline-none focus:border-tarnished-300" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="reg-epithet" class="block text-tarnished-300 mb-1.5">이명 / 칭호 *</label>
+            <input type="text" id="reg-epithet" required placeholder="예: 교만의 대공"
+              class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-tarnished-600/50 rounded text-base sm:text-sm text-parchment-100 focus:outline-none focus:border-tarnished-300" />
+          </div>
+          <div>
+            <label for="reg-owner" class="block text-tarnished-300 mb-1.5">제작자 닉네임</label>
+            <input type="text" id="reg-owner" placeholder="예: 레모나르도 님"
+              class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-tarnished-600/50 rounded text-base sm:text-sm text-parchment-100 focus:outline-none focus:border-tarnished-300" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="reg-faction" class="block text-tarnished-300 mb-1.5">소속 작위 *</label>
+            <select id="reg-faction" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-tarnished-600/50 rounded text-base sm:text-sm text-parchment-100 focus:outline-none focus:border-tarnished-300">
+              <option value="마신">마신</option>
+              <option value="묵시록의 마왕">묵시록의 마왕</option>
+              <option value="칠죄종">칠죄종</option>
+            </select>
+          </div>
+          <div>
+            <label for="reg-region" class="block text-tarnished-300 mb-1.5">관할 / 소속 영지 *</label>
+            <select id="reg-region" class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-tarnished-600/50 rounded text-base sm:text-sm text-parchment-100 focus:outline-none focus:border-tarnished-300">
+              <option value="중앙 직할령">중앙 직할령</option>
+              <option value="교만">교만</option>
+              <option value="탐욕">탐욕</option>
+              <option value="색욕">색욕</option>
+              <option value="질투">질투</option>
+              <option value="탐식">탐식</option>
+              <option value="분노">분노</option>
+              <option value="나태">나태</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 상징색 설정 영역 -->
+        <div class="p-3 bg-obsidian-950/75 border border-tarnished-600/35 rounded space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="reg-color-name" class="block text-tarnished-300 mb-1 text-xs">상징색 이름</label>
+              <input type="text" id="reg-color-name" placeholder="예: 비리디안"
+                class="w-full px-3 py-2 bg-obsidian-950 border border-tarnished-600/50 rounded text-base sm:text-xs text-parchment-100 focus:outline-none focus:border-tarnished-300" />
+            </div>
+            <div>
+              <label for="reg-accent-hex" class="block text-tarnished-300 mb-1 text-xs">색상 코드 (HEX)</label>
+              <div class="flex items-center gap-1.5">
+                <input type="color" id="reg-accent" value="#005950" class="w-9 h-9 p-0.5 bg-obsidian-950 border border-tarnished-600/50 rounded shrink-0" />
+                <input type="text" id="reg-accent-hex" value="#005950" placeholder="#005950"
+                  class="w-full px-2.5 py-2 bg-obsidian-950 border border-tarnished-600/50 rounded font-cinzel text-base sm:text-xs text-parchment-100 focus:outline-none focus:border-tarnished-300" />
+              </div>
+            </div>
+            <div>
+              <label for="reg-color-effect" class="block text-tarnished-300 mb-1 text-xs">특수 질감</label>
+              <select id="reg-color-effect" class="w-full px-2.5 py-2 bg-obsidian-950 border border-tarnished-600/50 rounded text-base sm:text-xs text-parchment-100 focus:outline-none focus:border-tarnished-300">
+                <option value="none">기본</option>
+                <option value="starlight">별빛 효과</option>
+                <option value="obsidian">흑요석 림</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <p class="text-[11px] text-parchment-400 mb-1.5">12별 상징색 프리셋</p>
+            <div id="reg-preset-swatches" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- 초상화 -->
+        <div>
+          <label class="block text-tarnished-300 mb-1.5">초상화 이미지 (파일 업로드 또는 URL)</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <label class="min-h-[42px] inline-flex items-center justify-center px-3.5 py-2.5 bg-obsidian-900 hover:bg-obsidian-800 border border-tarnished-500/60 text-xs text-tarnished-200 rounded text-center shrink-0">
+              파일 선택
+              <input type="file" id="reg-image-file" accept="image/*" class="hidden" />
+            </label>
+            <input type="url" id="reg-image-url" placeholder="또는 이미지 URL 입력 (선택사항)"
+              class="flex-1 px-3.5 py-2.5 bg-obsidian-950 border border-tarnished-600/50 rounded text-base sm:text-xs text-parchment-100 focus:outline-none focus:border-tarnished-300" />
+          </div>
+          <div id="reg-preview-wrap" class="hidden mt-2.5 p-2.5 bg-obsidian-950/90 border border-tarnished-600/35 rounded flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img id="reg-preview-img" src="" alt="초상화 미리보기" class="w-12 h-14 object-cover object-top rounded border border-tarnished-500/50 shrink-0" />
+              <p id="reg-file-status" class="text-[11px] text-tarnished-300 truncate">이미지 미리보기</p>
+            </div>
+            <button type="button" id="reg-clear-img-btn" class="px-2.5 py-1.5 bg-crimson-900/50 hover:bg-crimson-700 border border-crimson-600/60 text-rose-200 text-[11px] rounded shrink-0 transition">이미지 제거</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="reg-quote" class="block text-tarnished-300 mb-1.5">대표 대사</label>
+          <input type="text" id="reg-quote" placeholder="예: 여덟 조각의 공명이 끊어지는 날..."
+            class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-tarnished-600/50 rounded text-base sm:text-sm text-parchment-100 focus:outline-none focus:border-tarnished-300" />
+        </div>
+
+        <div>
+          <label for="reg-lore" class="block text-tarnished-300 mb-1.5">상세 설정 및 서사</label>
+          <textarea id="reg-lore" rows="3" placeholder="캐릭터의 성격, 권능, 인과율 성향 및 배경 서사를 기입하십시오."
+            class="w-full px-3.5 py-2.5 bg-obsidian-950 border border-tarnished-600/50 rounded text-base sm:text-sm text-parchment-100 focus:outline-none focus:border-tarnished-300 leading-relaxed"></textarea>
+        </div>
+
+        <div class="pt-3 flex justify-end gap-2.5">
+          <button type="button" id="reg-cancel-btn" class="min-h-[44px] px-4 py-2 bg-obsidian-900 border border-tarnished-600/50 text-parchment-300 rounded">취소</button>
+          <button type="submit" id="reg-submit-btn" class="min-h-[44px] px-5 py-2 bg-gradient-to-r from-tarnished-800 to-crimson-900 border border-tarnished-300 text-tarnished-100 font-bold rounded">명부에 각인</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT                                                -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- 유틸리티 ----------
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function normalizeHex(val, fallback) {
+        var s = String(val || '').trim();
+        return /^#[0-9a-fA-F]{6}$/.test(s) ? s.toUpperCase() : (fallback || '#C8A86B');
+      }
+
+      function getSwatchStyle(color, effect) {
+        var c = normalizeHex(color, '#C8A86B');
+        if (effect === 'starlight') {
+          return 'background-image:' +
+            'radial-gradient(circle at 20% 30%, rgba(255,255,255,0.95) 0.9px, transparent 1.7px),' +
+            'radial-gradient(circle at 72% 24%, rgba(226,217,255,0.9) 0.85px, transparent 1.6px),' +
+            'radial-gradient(circle at 46% 74%, rgba(255,255,255,0.85) 0.8px, transparent 1.5px),' +
+            'radial-gradient(circle at 86% 68%, rgba(214,202,255,0.9) 0.9px, transparent 1.6px),' +
+            'linear-gradient(135deg, #443678 0%, #6F62A8 50%, #2C2452 100%);' +
+            'border:1px solid rgba(190,179,240,0.75);' +
+            'box-shadow:0 0 8px rgba(190,179,240,0.38);';
+        }
+        if (effect === 'obsidian') {
+          return 'background-color:#17161B;' +
+            'border:1px solid #858091;' +
+            'box-shadow:inset 0 0 0 1px rgba(255,255,255,0.14);';
+        }
+        var lightBorder = (c === '#E6E2DA' || c === '#DFB8B0')
+          ? 'rgba(255,255,255,0.45)'
+          : 'rgba(255,255,255,0.28)';
+        return 'background-color:' + c + '; border:1px solid ' + lightBorder + ';';
+      }
+
+      function getRimColor(color, effect) {
+        var c = normalizeHex(color, '#C8A86B');
+        if (effect === 'starlight') return '#BEB3F0';
+        if (effect === 'obsidian') return '#858091';
+        if (c === '#005950') return '#5aa89a';
+        return c;
+      }
+
+      function getTopBarStyle(color, effect) {
+        var c = normalizeHex(color, '#C8A86B');
+        if (effect === 'starlight') {
+          return 'background-image:linear-gradient(90deg, #443678 0%, #6F62A8 45%, #BEB3F0 75%, #2C2452 100%);';
+        }
+        if (effect === 'obsidian') {
+          return 'background-image:linear-gradient(90deg, #17161B 0%, #5c5766 48%, #858091 52%, #17161B 100%);';
+        }
+        return 'background-color:' + c + ';';
+      }
+
+      // ---------- 토스트 배너 ----------
+      var bannerTimer = null;
+      function showBossBanner(text, sub) {
+        var banner = document.getElementById('boss-banner');
+        var subEl = document.getElementById('boss-banner-sub');
+        var textEl = document.getElementById('boss-banner-text');
+        if (!banner || !subEl || !textEl) return;
+        subEl.textContent = sub || 'SANCTUARY RESONANCE';
+        textEl.textContent = text || '';
+        banner.classList.remove('opacity-0');
+        banner.classList.add('opacity-100');
+        if (bannerTimer) clearTimeout(bannerTimer);
+        bannerTimer = setTimeout(function () {
+          banner.classList.remove('opacity-100');
+          banner.classList.add('opacity-0');
+        }, 3000);
+      }
+
+      // ---------- 페이지 내비게이션 & 성전 서브 탭 ----------
+      var PAGE_KEYS = ['sanctuary', 'codex', 'atlas', 'roster'];
+      function navigateTo(pageKey) {
+        if (PAGE_KEYS.indexOf(pageKey) === -1) return;
+        PAGE_KEYS.forEach(function (k) {
+          var el = document.getElementById('page-' + k);
+          if (!el) return;
+          if (k === pageKey) {
+            el.classList.remove('page-hidden');
+            el.classList.remove('page-active');
+            void el.offsetWidth;
+            el.classList.add('page-active');
+          } else {
+            el.classList.remove('page-active');
+            el.classList.add('page-hidden');
+          }
+        });
+        document.querySelectorAll('.nav-tab').forEach(function (btn) {
+          var active = btn.getAttribute('data-nav') === pageKey;
+          btn.classList.toggle('border-tarnished-400', active);
+          btn.classList.toggle('text-tarnished-100', active);
+          btn.classList.toggle('font-bold', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-parchment-400', !active);
+        });
+        closePlaylistDropdown();
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (e) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      function switchCodexTab(tabKey) {
+        ['law', 'causality', 'history'].forEach(function (k) {
+          var panel = document.getElementById('codex-panel-' + k);
+          if (panel) panel.classList.toggle('hidden', k !== tabKey);
+        });
+        document.querySelectorAll('.codex-tab').forEach(function (btn) {
+          var active = btn.getAttribute('data-codex') === tabKey;
+          btn.classList.toggle('border-tarnished-400', active);
+          btn.classList.toggle('bg-tarnished-900/70', active);
+          btn.classList.toggle('text-tarnished-100', active);
+          btn.classList.toggle('font-bold', active);
+          btn.classList.toggle('border-tarnished-600/40', !active);
+          btn.classList.toggle('bg-obsidian-900/80', !active);
+          btn.classList.toggle('text-parchment-400', !active);
+        });
+      }
+
+      // ---------- 3곡 BGM 주크박스 & Web Audio 신스 폴백 ----------
+      var ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ'];
+      var tracks = [
+        {
+          title: '제Ⅰ악장: Sin Sanctuary',
+          sub: 'Sin (S)',
+          src: 'SIN (S).m4a',
+          fileName: 'SIN (S).m4a',
+          baseFreq: 110.0,
+          chord: [1, 1.189, 1.498, 2.0]
+        },
+        {
+          title: '제Ⅱ악장: Sin Sanctuary',
+          sub: 'S I N',
+          src: 'S I N.m4a',
+          fileName: 'S I N.m4a',
+          baseFreq: 98.0,
+          chord: [1, 1.189, 1.498, 1.782]
+        },
+        {
+          title: '제Ⅲ악장: Sin Sanctuary',
+          sub: 'SIN (I)',
+          src: 'SIN (I).m4a',
+          fileName: 'SIN (I).m4a',
+          baseFreq: 87.31,
+          chord: [1, 1.26, 1.498, 1.888]
+        }
+      ];
+
+      var currentTrackIdx = 0;
+      var isBgmPlaying = false;
+      var synthCtx = null;
+      var synthMaster = null;
+      var synthOscs = [];
+      var synthTimer = null;
+
+      function stopSynth() {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+        synthOscs.forEach(function (osc) {
+          try { osc.stop(); osc.disconnect(); } catch (e) {}
+        });
+        synthOscs = [];
+        if (synthMaster) {
+          try { synthMaster.disconnect(); } catch (e) {}
+          synthMaster = null;
+        }
+      }
+
+      function startSynth(idx) {
+        stopSynth();
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!synthCtx) synthCtx = new AudioCtx();
+          if (synthCtx.state === 'suspended') {
+            synthCtx.resume().catch(function () {});
+          }
+          var t = tracks[idx] || tracks[0];
+          var master = synthCtx.createGain();
+          master.gain.setValueAtTime(0.001, synthCtx.currentTime);
+          master.gain.exponentialRampToValueAtTime(0.08, synthCtx.currentTime + 1.0);
+          master.connect(synthCtx.destination);
+          synthMaster = master;
+
+          var filter = synthCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(480, synthCtx.currentTime);
+          filter.connect(master);
+
+          t.chord.forEach(function (ratio, i) {
+            var osc = synthCtx.createOscillator();
+            var g = synthCtx.createGain();
+            osc.type = i === 0 ? 'sawtooth' : 'triangle';
+            osc.frequency.setValueAtTime(t.baseFreq * ratio, synthCtx.currentTime);
+            g.gain.setValueAtTime(i === 0 ? 0.3 : 0.15, synthCtx.currentTime);
+            osc.connect(g);
+            g.connect(filter);
+            osc.start();
+            synthOscs.push(osc);
+          });
+
+          var step = 0;
+          var mods = [1, 0.891, 0.794, 0.944];
+          synthTimer = setInterval(function () {
+            if (!synthCtx || !synthOscs.length) return;
+            step = (step + 1) % mods.length;
+            var now = synthCtx.currentTime;
+            synthOscs.forEach(function (osc, i) {
+              osc.frequency.setTargetAtTime(t.baseFreq * t.chord[i] * mods[step], now, 0.6);
+            });
+          }, 4200);
+        } catch (e) {}
+      }
+
+      function renderPlaylist() {
+        var wrap = document.getElementById('playlist-items');
+        if (!wrap) return;
+        wrap.innerHTML = tracks.map(function (t, i) {
+          var active = i === currentTrackIdx;
+          return '<div class="p-2.5 rounded border transition ' +
+            (active ? 'bg-tarnished-900/55 border-tarnished-400' : 'bg-obsidian-950/90 border-tarnished-600/35 hover:border-tarnished-500/60') + '">' +
+            '<div class="flex items-start justify-between gap-2">' +
+            '<button type="button" data-track-select="' + i + '" class="text-left min-w-0 flex-1">' +
+            '<p class="text-xs font-bold truncate ' + (active ? 'text-tarnished-100' : 'text-parchment-200') + '">' + escapeHtml(t.title) + '</p>' +
+            '<p class="text-[10.5px] text-parchment-400 truncate mt-0.5">' + escapeHtml(t.sub) + '</p>' +
+            '</button>' +
+            '<label class="shrink-0 px-2 py-1 text-[10px] rounded border border-tarnished-600/50 bg-obsidian-900 hover:border-tarnished-300 text-tarnished-200 whitespace-nowrap">' +
+            '음원 변경' +
+            '<input type="file" accept="audio/*" data-track-upload="' + i + '" class="hidden" />' +
+            '</label>' +
+            '</div></div>';
+        }).join('');
+      }
+
+      function updateBgmUI() {
+        var status = document.getElementById('bgm-status-label');
+        var idxEl = document.getElementById('bgm-track-index');
+        var eq = document.getElementById('bgm-eq');
+        var ddPlay = document.getElementById('dropdown-play-btn');
+        if (status) {
+          status.textContent = isBgmPlaying ? 'ON' : 'OFF';
+          status.classList.toggle('text-tarnished-100', isBgmPlaying);
+          status.classList.toggle('text-parchment-300', !isBgmPlaying);
+        }
+        if (idxEl) idxEl.textContent = (ROMAN[currentTrackIdx] || 'Ⅰ') + '/Ⅲ';
+        if (eq) eq.classList.toggle('eq-playing', isBgmPlaying);
+        if (ddPlay) ddPlay.textContent = isBgmPlaying ? '일시정지' : '재생';
+        renderPlaylist();
+      }
+
+      function playTrack() {
+        var audio = document.getElementById('audio-player');
+        var t = tracks[currentTrackIdx];
+        isBgmPlaying = true;
+        updateBgmUI();
+        showBossBanner(t.title, 'SANCTUARY RESONANCE');
+        if (audio && t.src) {
+          stopSynth();
+          audio.src = t.src;
+          audio.play().catch(function () {
+            startSynth(currentTrackIdx);
+          });
+        } else {
+          if (audio) {
+            try { audio.pause(); audio.removeAttribute('src'); } catch (e) {}
+          }
+          startSynth(currentTrackIdx);
+        }
+      }
+
+      function stopBgm() {
+        var audio = document.getElementById('audio-player');
+        if (audio) {
+          try { audio.pause(); } catch (e) {}
+        }
+        stopSynth();
+        isBgmPlaying = false;
+        updateBgmUI();
+      }
+
+      function toggleBgm() {
+        if (isBgmPlaying) stopBgm();
+        else playTrack();
+      }
+
+      function stepTrack(delta) {
+        currentTrackIdx = (currentTrackIdx + delta + tracks.length) % tracks.length;
+        if (isBgmPlaying) playTrack();
+        else {
+          updateBgmUI();
+          showBossBanner(tracks[currentTrackIdx].title, 'TRACK SELECTED');
+        }
+      }
+
+      function closePlaylistDropdown() {
+        var dd = document.getElementById('playlist-dropdown');
+        if (dd) dd.classList.add('hidden');
+      }
+
+      // ---------- Ⅲ. 판도 (8대륙 데이터) ----------
+      var REGIONS = {
+        '중앙 직할령': {
+          en: 'CENTRAL CITADEL',
+          badge: '제1통치자 · 마신',
+          title: '중앙 직할령, 엔프로시아',
+          subtitle: '바람이 멎은 대륙의 심장 · 석상의 옥좌',
+          desc: '최초의 마신 아스타르테가 깃발을 꽂은 이래 대대로 마신이 다스려 온 마계의 중심 대륙이다. 수도 엔프로시아의 흑요석 옥좌에는 3대 마신이 살아 있는 닻으로 앉아, 일곱 대공과 인과율로 공명하며 흩어지려는 대륙들을 붙들고 있다. 바람조차 불지 않는 이 땅에서는 옥좌에 가까워질수록 모든 의지가 가라앉는다.',
+          ruler: '마신 · 묵시록의 마왕',
+          trait: '의지가 가라앉는 정적의 땅'
+        },
+        '교만': {
+          en: 'DOMAIN OF PRIDE',
+          badge: '칠죄종 · 북방 영지',
+          title: '교만, 로젠크로네',
+          subtitle: '절제된 미학이 지배하는 기회의 땅',
+          desc: "카시엔이 통치해 온 666년 동안, 로젠크로네는 실용성을 겸비한 향락의 도시로 성장했다. 건축부터 패션에 이르기까지, 이곳을 지배하는 미학은 절제된 장식과 고급 소재를 특징으로 하는 '하이엔드 미니멀리즘'이다. 종족과 출신을 가리지 않는 인재 기용으로 인해 누구에게나 열려 있는 기회의 땅이기도 하다.",
+          ruler: '교만의 대공 · 카시엔',
+          trait: '향락과 기회의 장미 정원'
+        },
+        '탐욕': {
+          en: 'DOMAIN OF GREED',
+          badge: '칠죄종 · 북동방 영지',
+          title: '탐욕, 벨로아르',
+          subtitle: '황금빛 등불이 꺼지지 않는 욕망의 낙원',
+          desc: '여덟 대륙의 재화가 모여드는 마계 최대의 상업 대륙이다. 처음 발을 들이는 누구에게나 영주의 이름으로 금화가 주어진다. 이를 밑천 삼아 막대한 부를 거머쥐는 이도, 끝없는 욕망에 제 수명마저 저당 잡히는 이도 있다. 그 모든 거래의 끝에는 탐욕의 대공이 존재한다.',
+          ruler: '탐욕의 대공',
+          trait: '황금과 계약의 불야성(不夜城)'
+        },
+        '색욕': {
+          en: 'DOMAIN OF LUST',
+          badge: '칠죄종 · 동방 영지',
+          title: '색욕, 녹스테리아',
+          subtitle: '끝없는 갈망이 피어나는 대륙 · 욕망의 낙원',
+          desc: '색욕의 대공 세라피나가 통치하는 부유 대륙이다. 서큐버스를 중심으로 예술과 향락, 유흥 문화가 번성하였으며, 감정과 정기마저 거래의 대상이 된다. 화려한 궁전과 검붉은 장미가 가득한 이곳은 모든 욕망이 허용되는 낙원처럼 보이나, 그 아름다움 이면에는 끝없는 갈망과 치밀한 권력 다툼이 도사리고 있다.',
+          ruler: '색욕의 대공 · 세라피나',
+          trait: '향락과 예술의 중심지 · 감정 및 정기 거래'
+        },
+        '질투': {
+          en: 'DOMAIN OF ENVY',
+          badge: '칠죄종 · 남동방 영지',
+          title: '질투',
+          subtitle: '산처럼 쌓인 패물과 고결로 위장한 양품 건물들',
+          desc: '새빨간 하늘 아래 겹겹이 닳은 금빛의 상자, 보물, 예술품… 모든 것은 파편이 날리고 있다. 겉으로 보았을 때는 교양을 갖추었으나 파헤쳐 보면 가치 상실에 대한 갈망과 프로파간다뿐이다. 날선 시선 사이로 타자의 충족을 위해 이용당하지 않도록 조심해.',
+          ruler: '질투의 대공',
+          trait: '탐미의 역설과 윤리 절하의 고문'
+        },
+        '탐식': {
+          en: 'DOMAIN OF GLUTTONY',
+          badge: '칠죄종 · 남서방 영지',
+          title: '탐식, 아비스포라',
+          subtitle: '모든 탐식이 얼어붙은 침묵의 대륙',
+          desc: "식욕을 억누르는 짙은 파란색 휘장과 서늘한 정적이 내려앉은 부유 대륙이다. 지배자의 권능으로 영지민의 본능적인 식탐마저 통제되는 땅으로, '루멘블룸'의 문양을 내건 언데드 군단이 배고픔과 규칙을 어긴 자들을 가차 없이 처단하며 치안을 유지한다.",
+          ruler: '탐식의 대공',
+          trait: '억눌린 식탐과 서늘한 감시의 땅'
+        },
+        '분노': {
+          en: 'DOMAIN OF WRATH',
+          badge: '칠죄종 · 서방 영지',
+          title: '분노, 카르미네아',
+          subtitle: '잿빛 폐허에 뿌리내린 분노 · 잊히지 않는 반역의 땅',
+          desc: '다른 대륙에 비해 유독 피폐하고 황량하다. 하늘과 대지는 빛바랜 잿빛으로 가라앉아 있으며, 색채라고 부를 만한 것은 거의 남아 있지 않다. 오래된 상흔과 무너진 흔적이 곳곳에 남아 있지만, 그 안에서 살아가는 이들 사이의 유대만큼은 단단하다. 같은 분노를 품고 같은 방향을 바라보는 이들은 서로를 이해하고 의지하며, 외부에서 보기에는 삭막하기 그지없는 땅에서도 나름의 공동체를 이루고 있다.',
+          ruler: '분노의 대공',
+          trait: '분노로 맺어진 유대감'
+        },
+        '나태': {
+          en: 'DOMAIN OF SLOTH',
+          badge: '칠죄종 · 북서방 영지',
+          title: '나태, 아라네아',
+          subtitle: '은빛 고치에 감싸인 대륙 · 종언의 요람',
+          desc: '하늘과 대지 사이를 잇는 무수한 은빛 거미줄로 뒤덮인 대륙. 붕괴하던 건축물과 번지던 화염, 심지어 죽음에 이르기까지 수많은 재앙이 ‘유예’에 의해 그 결과를 맺지 못한 채 거미줄에 매달려 있다. 영지에 만연한 무기력감은 외지인과 주민을 가리지 않으며, 그들이 무언가에 의욕을 품는 것조차 드문 탓에 거리 곳곳에는 오랜 방치의 흔적이 역력하다.',
+          ruler: '나태의 대공',
+          trait: '재앙의 축적 및 전이'
+        }
+      };
+
+      var selectedAtlasRegion = '중앙 직할령';
+      function selectRegion(regionKey) {
+        var info = REGIONS[regionKey];
+        if (!info) return;
+        selectedAtlasRegion = regionKey;
+        document.getElementById('atlas-region-en').textContent = info.en;
+        document.getElementById('atlas-region-badge').textContent = info.badge;
+        document.getElementById('atlas-region-title').textContent = info.title;
+        document.getElementById('atlas-region-subtitle').textContent = info.subtitle;
+        document.getElementById('atlas-region-desc').textContent = info.desc;
+        document.getElementById('atlas-region-ruler').textContent = info.ruler;
+        document.getElementById('atlas-region-trait').textContent = info.trait;
+
+        document.querySelectorAll('.region-pin').forEach(function (pin) {
+          var gem = pin.querySelector('.pin-gem');
+          if (gem) gem.classList.toggle('grace-rune-active', pin.getAttribute('data-pin') === regionKey);
+        });
+        document.querySelectorAll('.region-quick-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-region-btn') === regionKey;
+          btn.classList.toggle('font-bold', active);
+          btn.classList.toggle('bg-tarnished-900/70', active);
+          btn.classList.toggle('border-tarnished-400', active);
+          btn.classList.toggle('text-tarnished-100', active);
+          btn.classList.toggle('bg-obsidian-900', !active);
+          btn.classList.toggle('border-tarnished-600/40', !active);
+          btn.classList.toggle('text-parchment-300', !active);
+        });
+      }
+
+      // ---------- Ⅳ. 명부 (12별 데이터 & 상태) ----------
+      var STORAGE_KEY = 'sin_sanctuary_roster_v10';
+      var LEGACY_STORAGE_KEYS = ['sin_sanctuary_roster_v8', 'sin_sanctuary_roster_v7'];
+      var VIEW_MODE_KEY = 'sin_sanctuary_view_mode';
+
+      var defaultCharacters = [
+        {
+          id: 'star-01', faction: '마신', region: '중앙 직할령',
+          name: '데몬', enName: 'Demon', epithet: '제1통치자 · 현 마신', owner: '레모나르도 님',
+          colorName: '비리디안', accentColor: '#005950', colorEffect: 'none', imageUrl: 'Demon.png',
+          quote: '“네 이름을 말해 봐.”',
+          lore: '최초의 마신 아스타르테 사후, 칠죄종 중 가장 강력했던 이가 과업을 이어받아 중앙 직할령의 옥좌에 올랐다. 대대로 ‘마신’이라 불리는 제1통치자로서 조각난 대륙의 결속을 다스린다.'
+        },
+        {
+          id: 'star-02', faction: '묵시록의 마왕', region: '중앙 직할령',
+          name: '로르샤흐', enName: 'Rorschach', epithet: '묵시록의 마왕 · 기근', owner: '낙랑',
+          colorName: '본 화이트', accentColor: '#E6E2DA', colorEffect: 'none', imageUrl: 'Rorschach.png',
+          quote: '“숨이 닿으면 바스러질 것 같나요? 괜찮아요. 원래 아름다운 건 다 그런 법이랍니다···.”',
+          lore: '종말의 4기사 중 기근을 상징하는 묵시록의 마왕. 차원의 경계를 넘어 이계의 인과율을 수확한다.'
+        },
+        {
+          id: 'star-03', faction: '묵시록의 마왕', region: '중앙 직할령',
+          name: '나이바', enName: 'Naiba', epithet: '묵시록의 마왕 · 역병', owner: '마치 님',
+          colorName: '코즈믹 인디고', accentColor: '#3F3B84', colorEffect: 'none', imageUrl: 'Naiba.png',
+          quote: '“역병은 북을 울리거나 깃발을 세워가며 행진하지 않아.”',
+          lore: '종말의 4기사 중 역병(정복)을 상징하는 묵시록의 마왕. 침묵 속에 스며드는 인과율로 타 세계의 질서를 무너뜨린다.'
+        },
+        {
+          id: 'star-04', faction: '묵시록의 마왕', region: '중앙 직할령',
+          name: '즈에르칸', enName: 'Zuerkhan', epithet: '묵시록의 마왕 · 전쟁', owner: '메로나바삭하게먹는법 님',
+          colorName: '앤티크 브라스', accentColor: '#9A7643', colorEffect: 'none', imageUrl: 'Zuerkhan.png',
+          quote: '“피를 흘리지 않고도 빼앗을 수 있는 세계 따윈 본 적이 없습니다.”',
+          lore: '종말의 4기사 중 전쟁을 상징하는 묵시록의 마왕. 끝없는 투쟁과 전란 속에서 성역이 숨 쉴 인과율을 쟁취한다.'
+        },
+        {
+          id: 'star-05', faction: '묵시록의 마왕', region: '중앙 직할령',
+          name: '사사', enName: 'Krités', epithet: '묵시록의 마왕 · 죽음', owner: '유리막대 님',
+          colorName: '더스티 틸', accentColor: '#7DA59D', colorEffect: 'none', imageUrl: 'Krités.png',
+          quote: '“죽음을 죽을 때까지 미뤄 봐야 죽기밖에 더 하겠니?”',
+          lore: '종말의 4기사 중 죽음을 상징하는 묵시록의 마왕. 차가운 심판의 시선으로 유예된 파멸의 시계를 되감는다.'
+        },
+        {
+          id: 'star-06', faction: '칠죄종', region: '교만',
+          name: '카시엔느', enName: 'Cassienne', epithet: '교만의 대공', owner: '내스티 님',
+          colorName: '딥 크림슨', accentColor: '#9E2A3B', colorEffect: 'none', imageUrl: 'Cassienne.jpg',
+          quote: '"신이 죽은 세계 따위는 아무래도 좋다. 오늘 밤 내 잔을 채울 포도주와 내 곁을 지킬 미녀만 완벽하다면."',
+          lore: '북방의 부유 대륙 ‘교만’을 통치하는 칠죄종 대공. 압도적인 위엄과 인과율로 대륙의 위계를 결속한다.'
+        },
+        {
+          id: 'star-07', faction: '칠죄종', region: '탐욕',
+          name: '바테아', enName: 'Vatea', epithet: '탐욕의 대공', owner: '흐걍 님',
+          colorName: '샴페인 핑크', accentColor: '#DFB8B0', colorEffect: 'none', imageUrl: 'Vatea.png',
+          quote: '“무엇이든 내어주마. 네 곁에 내가 준 것만이 남을 때까지.”',
+          lore: '북동방의 부유 대륙 ‘탐욕’을 다스리는 칠죄종 대공. 약탈과 축적, 계약을 통해 영지의 질서를 쥐고 흔든다.'
+        },
+        {
+          id: 'star-08', faction: '칠죄종', region: '색욕',
+          name: '세라피나', enName: 'Seraphina', epithet: '색욕의 대공', owner: '곰곰탱 님',
+          colorName: '애머티스트 바이올렛', accentColor: '#7A5BA8', colorEffect: 'none', imageUrl: 'Seraphina.jpg',
+          quote: '“어머, 아가. 욕망을 숨기는 건 인간이나 하는 짓이란다.”',
+          lore: '동방의 부유 대륙 ‘색욕’을 지탱하는 칠죄종 대공. 매혹과 암투가 소용돌이치는 대륙의 균형을 유지한다.'
+        },
+        {
+          id: 'star-09', faction: '칠죄종', region: '질투',
+          name: '말라카', enName: 'Malaka', epithet: '질투의 대공', owner: '캐롤 님',
+          colorName: '포레스트 제이드', accentColor: '#467B5A', colorEffect: 'none', imageUrl: 'Malaka.png',
+          quote: '"예의라. 그런 번거로운 껍데기도 개념이랍시고 걸치고 있지, 너희는… 손상되어야만 죽음을 면하는 신세를 모르는구나."',
+          lore: '남동방의 부유 대륙 ‘질투’를 다스리는 칠죄종 대공. 선망과 찬탈의 에너지를 대륙 결속의 힘으로 삼는다.'
+        },
+        {
+          id: 'star-10', faction: '칠죄종', region: '탐식',
+          name: '글루티아', enName: 'Glutia', epithet: '탐식의 대공', owner: '바나 님',
+          colorName: '딥 슬레이트 블루', accentColor: '#355C8A', colorEffect: 'none', imageUrl: 'Glutia.png',
+          quote: '“탐식의 이름으로 저주하리라.”',
+          lore: '남서방의 부유 대륙 ‘탐식’을 지탱하는 칠죄종 대공. 끝없는 허기와 포식 속에서 대륙을 붙든다.'
+        },
+        {
+          id: 'star-11', faction: '칠죄종', region: '분노',
+          name: '카시엘', enName: 'Cassiel', epithet: '분노의 대공', owner: '심볼 님',
+          colorName: '옵시디언 블랙', accentColor: '#17161B', colorEffect: 'obsidian', imageUrl: 'Cassiel.png',
+          quote: '“아직도 그런 걸 믿니? 참 오래도 가네.”',
+          lore: '서방의 부유 대륙 ‘분노’를 통치하는 칠죄종 대공. 천계를 향한 증오와 투쟁심으로 대륙의 결속을 지킨다.'
+        },
+        {
+          id: 'star-12', faction: '칠죄종', region: '나태',
+          name: '텔라', enName: 'Tela', epithet: '나태의 대공', owner: '오도독 님',
+          colorName: '쿨 애쉬 그레이', accentColor: '#8A8F99', colorEffect: 'none', imageUrl: 'Tela.png',
+          quote: '“……” (텔라)\n“‘여기까지 살아서 온 것을 칭찬한다’고 하십니다!” (거미 페고)',
+          lore: '북서방의 부유 대륙 ‘나태’를 지탱하는 칠죄종 대공. 고요한 침묵과 권태 속에서도 막대한 인과율로 대륙의 균형을 떠받친다.'
+        }
+      ];
+
+      var rosterList = [];
+      var currentFilteredList = [];
+      var currentFactionFilter = 'ALL';
+      var currentRegionFilter = 'ALL';
+      var currentSearchQuery = '';
+      var currentViewMode = 'card';
+      var activeDetailId = null;
+      var editingCharId = null;
+      var uploadedPortraitDataUrl = '';
+      var removeExistingPortrait = false;
+
+      function loadRoster() {
+        var raw = safeGetStorage(STORAGE_KEY);
+        if (raw) {
+          try {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              rosterList = parsed.filter(function (c) {
+                return c && typeof c === 'object' && c.id && c.name;
+              });
+              if (rosterList.length > 0) return;
+            }
+          } catch (e) {}
+        }
+
+        // 신규 v9 기본 명부로 초기화
+        rosterList = defaultCharacters.map(function (c) { return Object.assign({}, c); });
+
+        // 기존 v8/v7 저장 데이터가 있을 경우 초상화 이미지와 사용자 추가 인물만 마이그레이션
+        for (var k = 0; k < LEGACY_STORAGE_KEYS.length; k++) {
+          var legacyRaw = safeGetStorage(LEGACY_STORAGE_KEYS[k]);
+          if (!legacyRaw) continue;
+          try {
+            var legacyParsed = JSON.parse(legacyRaw);
+            if (Array.isArray(legacyParsed)) {
+              var defaultIds = {};
+              rosterList.forEach(function (c) { defaultIds[c.id] = c; });
+              legacyParsed.forEach(function (oldChar) {
+                if (!oldChar || typeof oldChar !== 'object' || !oldChar.id) return;
+                if (defaultIds[oldChar.id]) {
+                  if (oldChar.imageUrl) {
+                    defaultIds[oldChar.id].imageUrl = oldChar.imageUrl;
+                  }
+                } else if (oldChar.name) {
+                  var migrated = Object.assign({}, oldChar);
+                  if (migrated.owner === '레몬 님') migrated.owner = '레모나르도 님';
+                  if (migrated.owner === '메삭 님') migrated.owner = '메로나바삭하게먹는법 님';
+                  rosterList.push(migrated);
+                }
+              });
+              saveRoster();
+              break;
+            }
+          } catch (e) {}
+        }
+      }
+
+      function saveRoster() {
+        var ok = safeSetStorage(STORAGE_KEY, JSON.stringify(rosterList));
+        if (!ok) {
+          showBossBanner('이미지 용량이 커서 저장 공간에 기록하지 못했습니다', 'STORAGE LIMIT');
+        }
+      }
+
+      function loadViewMode() {
+        var saved = safeGetStorage(VIEW_MODE_KEY);
+        currentViewMode = (saved === 'list') ? 'list' : 'card';
+        updateViewModeButtons();
+      }
+
+      function setViewMode(mode) {
+        currentViewMode = (mode === 'list') ? 'list' : 'card';
+        safeSetStorage(VIEW_MODE_KEY, currentViewMode);
+        updateViewModeButtons();
+        renderRoster();
+      }
+
+      function updateViewModeButtons() {
+        document.querySelectorAll('.view-mode-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-view-mode') === currentViewMode;
+          btn.classList.toggle('font-bold', active);
+          btn.classList.toggle('bg-tarnished-900/85', active);
+          btn.classList.toggle('border-tarnished-400', active);
+          btn.classList.toggle('text-tarnished-100', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-parchment-400', !active);
+        });
+      }
+
+      function getFilteredList() {
+        var q = currentSearchQuery.trim().toLowerCase();
+        return rosterList.filter(function (c) {
+          if (currentFactionFilter !== 'ALL' && c.faction !== currentFactionFilter) return false;
+          if (currentRegionFilter !== 'ALL' && c.region !== currentRegionFilter) return false;
+          if (!q) return true;
+          var hay = [c.name, c.enName, c.owner, c.epithet, c.region, c.faction, c.colorName, c.accentColor].join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+      }
+
+      function updateCounts() {
+        var total = rosterList.length;
+        var portraits = rosterList.filter(function (c) { return Boolean(c.imageUrl); }).length;
+        var summary = document.getElementById('roster-status-summary');
+        if (summary) summary.textContent = '총 ' + total + '명 · 초상화 등록 ' + portraits + '/' + total;
+
+        var counts = {
+          'ALL': total,
+          '마신': rosterList.filter(function (c) { return c.faction === '마신'; }).length,
+          '묵시록의 마왕': rosterList.filter(function (c) { return c.faction === '묵시록의 마왕'; }).length,
+          '칠죄종': rosterList.filter(function (c) { return c.faction === '칠죄종'; }).length
+        };
+        document.querySelectorAll('.faction-filter-btn').forEach(function (btn) {
+          var key = btn.getAttribute('data-faction-filter');
+          btn.textContent = (key === 'ALL' ? '전체' : key) + ' (' + (counts[key] || 0) + ')';
+        });
+      }
+
+      function setFactionFilter(val) {
+        currentFactionFilter = val;
+        document.querySelectorAll('.faction-filter-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-faction-filter') === val;
+          btn.classList.toggle('font-bold', active);
+          btn.classList.toggle('bg-tarnished-900/80', active);
+          btn.classList.toggle('border-tarnished-400', active);
+          btn.classList.toggle('text-tarnished-100', active);
+          btn.classList.toggle('bg-obsidian-900', !active);
+          btn.classList.toggle('border-tarnished-600/40', !active);
+          btn.classList.toggle('text-parchment-400', !active);
+        });
+        renderRoster();
+      }
+
+      function setRegionFilter(val) {
+        currentRegionFilter = val;
+        document.querySelectorAll('.region-chip').forEach(function (chip) {
+          var active = chip.getAttribute('data-region-chip') === val;
+          chip.classList.toggle('font-bold', active);
+          chip.classList.toggle('bg-tarnished-900/75', active);
+          chip.classList.toggle('border-tarnished-400', active);
+          chip.classList.toggle('text-tarnished-100', active);
+          chip.classList.toggle('bg-obsidian-950', !active);
+          chip.classList.toggle('border-tarnished-600/40', !active);
+          chip.classList.toggle('text-parchment-300', !active);
+        });
+        renderRoster();
+      }
+
+      function resetFilters() {
+        currentSearchQuery = '';
+        var input = document.getElementById('roster-search-input');
+        if (input) input.value = '';
+        var clr = document.getElementById('roster-search-clear');
+        if (clr) clr.classList.add('hidden');
+        setFactionFilter('ALL');
+        setRegionFilter('ALL');
+      }
+
+      function buildCardHtml(c, isHero) {
+        var rim = getRimColor(c.accentColor, c.colorEffect);
+        var topStyle = getTopBarStyle(c.accentColor, c.colorEffect);
+        var swStyle = getSwatchStyle(c.accentColor, c.colorEffect);
+        var safeId = escapeHtml(c.id);
+        var safeName = escapeHtml(c.name);
+        var safeEn = c.enName ? escapeHtml(c.enName) : '';
+        var safeEpithet = escapeHtml(c.epithet);
+        var safeRegion = escapeHtml(c.region);
+        var safeOwner = escapeHtml(c.owner || '미정');
+        var safeColorName = escapeHtml(c.colorName || '커스텀');
+        var safeQuote = escapeHtml(c.quote || '');
+
+        var media = c.imageUrl
+          ? '<img src="' + escapeHtml(c.imageUrl) + '" alt="' + safeName + '" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 pointer-events-none" />'
+          : '<div class="w-full h-full flex flex-col items-center justify-center p-3 text-center pointer-events-none" style="background:radial-gradient(circle at 50% 42%, ' + escapeHtml(rim) + '26 0%, #0b0a0f 75%);">' +
+            '<div class="w-10 h-10 rotate-45 flex items-center justify-center mb-2" style="border:1.5px solid ' + escapeHtml(rim) + 'cc;">' +
+            '<span class="-rotate-45 text-xs font-cinzel" style="color:' + escapeHtml(rim) + ';">✦</span>' +
+            '</div>' +
+            '<span class="text-[11px] font-bold tracking-[0.06em] truncate max-w-full" style="color:' + escapeHtml(rim) + ';">' + (safeEn || safeName) + '</span>' +
+            '</div>';
+
+        var colorChip = '<div class="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-obsidian-950/90 border border-tarnished-600/35 max-w-full">' +
+          '<span class="w-2.5 h-2.5 rounded-[2px] shrink-0" style="' + swStyle + '"></span>' +
+          '<span class="text-[10px] text-parchment-200 truncate">' + safeColorName + '</span>' +
+          '</div>';
+
+        if (isHero) {
+          return '<button type="button" data-char-id="' + safeId + '" style="--star-rim:' + escapeHtml(rim) + ';" class="star-card elden-frame corner-ornament rounded overflow-hidden text-left group transition-all duration-300 w-full flex flex-col sm:flex-row">' +
+            '<div class="h-[3px] sm:h-auto sm:w-[4px] shrink-0 pointer-events-none" style="' + topStyle + '"></div>' +
+            '<div class="relative h-36 sm:h-auto sm:w-52 shrink-0 bg-obsidian-950 overflow-hidden border-b sm:border-b-0 sm:border-r border-tarnished-600/35 pointer-events-none">' + media + '</div>' +
+            '<div class="p-4 pb-6 sm:p-6 flex-1 flex flex-col justify-between min-w-0 pointer-events-none">' +
+            '<div>' +
+            '<div class="flex flex-wrap items-center gap-1.5 mb-2">' +
+            '<span class="px-2 py-0.5 text-[10px] font-bold rounded border" style="background:' + escapeHtml(rim) + '22; border-color:' + escapeHtml(rim) + '88; color:' + escapeHtml(rim) + ';">' + escapeHtml(c.faction) + '</span>' +
+            '<span class="px-2 py-0.5 text-[10px] bg-obsidian-950 border border-tarnished-600/50 text-parchment-300 rounded">' + safeRegion + '</span>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">' +
+            '<h3 class="text-lg sm:text-2xl font-bold text-tarnished-100">' + safeName + '</h3>' +
+            (safeEn ? '<span class="font-cinzel text-[11px] tracking-[0.12em] text-parchment-400">' + safeEn + '</span>' : '') +
+            '</div>' +
+            '<p class="text-xs text-tarnished-400 mt-0.5">' + safeEpithet + '</p>' +
+            colorChip +
+            (safeQuote ? '<p class="mt-2.5 text-xs text-parchment-300/90 italic line-clamp-2 whitespace-pre-line">' + safeQuote + '</p>' : '') +
+            '</div>' +
+            '<div class="mt-4 pt-3 border-t border-tarnished-600/25 flex items-center justify-between gap-2 text-xs">' +
+            '<span class="text-tarnished-200 font-semibold truncate">제작자 · ' + safeOwner + '</span>' +
+            '<span class="text-tarnished-300 font-cinzel tracking-wider shrink-0">VIEW →</span>' +
+            '</div></div></button>';
+        }
+
+        return '<button type="button" data-char-id="' + safeId + '" style="--star-rim:' + escapeHtml(rim) + ';" class="star-card elden-frame corner-ornament rounded overflow-hidden text-left group transition-all duration-300 md:hover:-translate-y-0.5 flex flex-col min-w-0">' +
+          '<div class="h-[3px] w-full shrink-0 pointer-events-none" style="' + topStyle + '"></div>' +
+          '<div class="relative h-28 sm:h-36 w-full bg-obsidian-950 overflow-hidden border-b border-tarnished-600/35 pointer-events-none">' +
+          media +
+          '<div class="absolute inset-x-1.5 top-1.5 flex items-center justify-between pointer-events-none">' +
+          '<span class="px-1.5 py-0.5 text-[9.5px] font-bold bg-obsidian-950/90 border border-tarnished-500/45 text-parchment-200 rounded truncate max-w-[80%]">' + safeRegion + '</span>' +
+          '</div></div>' +
+          '<div class="p-3 pb-5 sm:p-4 sm:pb-5 flex-1 flex flex-col justify-between w-full min-w-0 pointer-events-none">' +
+          '<div class="min-w-0">' +
+          '<div class="flex flex-wrap items-baseline gap-x-1.5">' +
+          '<h3 class="text-[13.5px] sm:text-[15px] font-bold text-tarnished-100 truncate">' + safeName + '</h3>' +
+          (safeEn ? '<span class="font-cinzel text-[9.5px] tracking-[0.1em] text-parchment-400 truncate">' + safeEn + '</span>' : '') +
+          '</div>' +
+          '<p class="text-[10.5px] sm:text-[11px] text-tarnished-400 truncate mt-0.5">' + safeEpithet + '</p>' +
+          colorChip +
+          (safeQuote ? '<p class="mt-2 text-[10.5px] text-parchment-400 italic line-clamp-2 whitespace-pre-line">' + safeQuote + '</p>' : '') +
+          '</div>' +
+          '<div class="mt-2.5 pt-2 border-t border-tarnished-600/25 flex items-center justify-between gap-1 text-[11px]">' +
+          '<span class="text-tarnished-200 font-semibold truncate">' + safeOwner + '</span>' +
+          '<span class="text-tarnished-400 font-cinzel text-[9.5px] shrink-0">VIEW →</span>' +
+          '</div></div></button>';
+      }
+
+      function buildRowHtml(c) {
+        var rim = getRimColor(c.accentColor, c.colorEffect);
+        var topStyle = getTopBarStyle(c.accentColor, c.colorEffect);
+        var swStyle = getSwatchStyle(c.accentColor, c.colorEffect);
+        var safeName = escapeHtml(c.name);
+        var safeEn = c.enName ? escapeHtml(c.enName) : '';
+        var thumb = c.imageUrl
+          ? '<img src="' + escapeHtml(c.imageUrl) + '" alt="' + safeName + '" class="w-10 h-10 rounded object-cover object-top border border-tarnished-500/50 shrink-0 pointer-events-none" />'
+          : '<span class="w-10 h-10 rounded shrink-0 pointer-events-none" style="' + swStyle + '"></span>';
+
+        return '<button type="button" data-char-id="' + escapeHtml(c.id) + '" class="w-full text-left flex items-center gap-3 px-3 py-3 sm:px-4 hover:bg-obsidian-800/70 active:bg-tarnished-900/30 transition group">' +
+          '<span class="w-[4px] self-stretch rounded-full shrink-0 pointer-events-none" style="' + topStyle + '"></span>' +
+          thumb +
+          '<div class="flex-1 min-w-0 pointer-events-none">' +
+          '<div class="flex flex-wrap items-baseline gap-x-2">' +
+          '<span class="text-[13.5px] sm:text-[15px] font-bold text-tarnished-100 truncate">' + safeName + '</span>' +
+          (safeEn ? '<span class="font-cinzel text-[10px] tracking-[0.12em] text-parchment-400">' + safeEn + '</span>' : '') +
+          '</div>' +
+          '<div class="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-parchment-400">' +
+          '<span class="text-tarnished-300 font-semibold">' + escapeHtml(c.epithet) + '</span>' +
+          '<span>·</span><span>' + escapeHtml(c.region) + '</span>' +
+          '<span>·</span><span>' + escapeHtml(c.owner || '미정') + '</span>' +
+          '</div>' +
+          '<div class="mt-1 inline-flex items-center gap-1.5 text-[10px] text-parchment-300">' +
+          '<span class="w-2.5 h-2.5 rounded-[2px] shrink-0" style="' + swStyle + '"></span>' +
+          '<span>' + escapeHtml(c.colorName || '커스텀') + '</span>' +
+          '</div></div>' +
+          '<span class="text-tarnished-400 group-hover:text-tarnished-200 text-lg leading-none shrink-0 pointer-events-none">→</span>' +
+          '</button>';
+      }
+
+      function renderRoster() {
+        var container = document.getElementById('roster-container');
+        if (!container) return;
+        updateCounts();
+
+        var filtered = getFilteredList();
+        currentFilteredList = filtered;
+
+        var isFiltered = currentFactionFilter !== 'ALL' || currentRegionFilter !== 'ALL' || Boolean(currentSearchQuery.trim());
+        var filterInfo = document.getElementById('roster-filter-info');
+        var filterCount = document.getElementById('roster-filter-count');
+        if (filterInfo && filterCount) {
+          if (isFiltered) {
+            filterInfo.classList.remove('hidden');
+            filterInfo.classList.add('flex');
+            filterCount.textContent = '검색 결과 ' + filtered.length + '명';
+          } else {
+            filterInfo.classList.add('hidden');
+            filterInfo.classList.remove('flex');
+          }
+        }
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="elden-frame rounded p-10 text-center space-y-3">' +
+            '<p class="text-sm text-parchment-400">해당 조건에 부합하는 별의 기록이 명부에 없습니다.</p>' +
+            '<button type="button" data-action="reset-filters" class="px-4 py-2 text-xs rounded border border-tarnished-500/60 bg-obsidian-900 hover:border-tarnished-300 text-tarnished-200 transition">전체 명부 보기</button>' +
+            '</div>';
+          return;
+        }
+
+        if (isFiltered) {
+          container.innerHTML = currentViewMode === 'list'
+            ? '<div class="elden-frame rounded overflow-hidden divide-y divide-tarnished-600/20">' + filtered.map(buildRowHtml).join('') + '</div>'
+            : '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">' + filtered.map(function (c) { return buildCardHtml(c, false); }).join('') + '</div>';
+          return;
+        }
+
+        var groups = [
+          { roman: 'Ⅰ', key: '마신', title: '마신 · 제1통치자' },
+          { roman: 'Ⅱ', key: '묵시록의 마왕', title: '묵시록의 마왕 · 종말의 4기사' },
+          { roman: 'Ⅲ', key: '칠죄종', title: '칠죄종 · 일곱 대공' }
+        ];
+
+        container.innerHTML = groups.map(function (g) {
+          var items = filtered.filter(function (c) { return c.faction === g.key; });
+          if (!items.length) return '';
+          var header = '<div class="flex items-center gap-3 mb-3.5">' +
+            '<span class="font-cinzel text-xs font-bold text-tarnished-400">' + g.roman + '</span>' +
+            '<h3 class="text-sm sm:text-base font-bold text-tarnished-100 tracking-[0.06em] whitespace-nowrap">' + g.title + '</h3>' +
+            '<div class="boss-divider flex-1"></div>' +
+            '</div>';
+          var body;
+          if (currentViewMode === 'list') {
+            body = '<div class="elden-frame rounded overflow-hidden divide-y divide-tarnished-600/20">' + items.map(buildRowHtml).join('') + '</div>';
+          } else if (g.key === '마신') {
+            body = '<div class="space-y-3">' + items.map(function (c) { return buildCardHtml(c, true); }).join('') + '</div>';
+          } else {
+            body = '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">' + items.map(function (c) { return buildCardHtml(c, false); }).join('') + '</div>';
+          }
+          return '<div>' + header + body + '</div>';
+        }).join('');
+      }
+
+      // ---------- 모달 1: 상세 보기 ----------
+      function cancelDeleteConfirm() {
+        var delBtn = document.getElementById('detail-delete-btn');
+        var box = document.getElementById('detail-delete-confirm');
+        if (delBtn) delBtn.classList.remove('hidden');
+        if (box) { box.classList.add('hidden'); box.classList.remove('flex'); }
+      }
+
+      function openDetailModal(charId) {
+        var list = currentFilteredList.length ? currentFilteredList : rosterList;
+        var c = list.find(function (x) { return x.id === charId; }) || rosterList.find(function (x) { return x.id === charId; });
+        if (!c) return;
+        activeDetailId = c.id;
+        cancelDeleteConfirm();
+
+        var rim = getRimColor(c.accentColor, c.colorEffect);
+        var idx = list.findIndex(function (x) { return x.id === c.id; });
+
+        var topBar = document.getElementById('detail-top-bar');
+        if (topBar) topBar.setAttribute('style', getTopBarStyle(c.accentColor, c.colorEffect));
+
+        var fBadge = document.getElementById('detail-faction-badge');
+        fBadge.textContent = c.faction;
+        fBadge.setAttribute('style', 'background:' + rim + '22; border-color:' + rim + '99; color:' + rim + ';');
+
+        document.getElementById('detail-region-badge').textContent = c.region;
+        document.getElementById('detail-counter').textContent = (idx >= 0 ? idx + 1 : 1) + ' / ' + list.length;
+        document.getElementById('detail-name').textContent = c.name;
+        document.getElementById('detail-en-name').textContent = c.enName || '';
+        document.getElementById('detail-epithet').textContent = c.epithet;
+        document.getElementById('detail-owner').textContent = c.owner || '미정';
+
+        document.getElementById('detail-color-swatch').setAttribute('style', getSwatchStyle(c.accentColor, c.colorEffect));
+        document.getElementById('detail-color-name').textContent = c.colorName || '커스텀';
+        document.getElementById('detail-color-hex').textContent = normalizeHex(c.accentColor, '#C8A86B');
+
+        var quoteEl = document.getElementById('detail-quote');
+        quoteEl.textContent = c.quote || '“기록된 대표 대사가 없습니다.”';
+        quoteEl.style.borderLeftColor = rim;
+        var loreEl = document.getElementById('detail-lore');
+        if (loreEl) loreEl.textContent = c.lore || '기록된 서사가 없습니다.';
+
+        var pBox = document.getElementById('detail-portrait-box');
+        if (c.imageUrl) {
+          pBox.innerHTML = '<img src="' + escapeHtml(c.imageUrl) + '" alt="' + escapeHtml(c.name) + '" class="w-full h-full object-cover object-top" />';
+        } else {
+          pBox.innerHTML = '<div class="w-full h-full flex flex-col items-center justify-center p-4 text-center" style="background:radial-gradient(circle at 50% 42%, ' + escapeHtml(rim) + '28 0%, #050507 78%);">' +
+            '<div class="w-16 h-16 rotate-45 flex items-center justify-center mb-3" style="border:1.5px solid ' + escapeHtml(rim) + 'cc;">' +
+            '<span class="-rotate-45 font-cinzel text-lg" style="color:' + escapeHtml(rim) + ';">✦</span>' +
+            '</div>' +
+            '<span class="text-sm font-bold tracking-[0.06em]" style="color:' + escapeHtml(rim) + ';">' + escapeHtml(c.enName || c.name) + '</span>' +
+            '</div>';
+        }
+
+        // 퀵 점프 스트립
+        var qStrip = document.getElementById('detail-quick-jump');
+        qStrip.innerHTML = list.map(function (item) {
+          var active = item.id === c.id;
+          return '<button type="button" data-jump-id="' + escapeHtml(item.id) + '" ' +
+            'class="shrink-0 px-2.5 py-1 rounded-full text-[11px] inline-flex items-center gap-1.5 border transition whitespace-nowrap ' +
+            (active ? 'bg-tarnished-900/85 border-tarnished-300 text-tarnished-100 font-bold' : 'bg-obsidian-900/80 border-tarnished-600/35 text-parchment-400 hover:text-tarnished-200') + '">' +
+            '<span class="w-2 h-2 rounded-full shrink-0 pointer-events-none" style="' + getSwatchStyle(item.accentColor, item.colorEffect) + '"></span>' +
+            '<span class="pointer-events-none">' + escapeHtml(item.name) + '</span>' +
+            '</button>';
+        }).join('');
+
+        var prevBtn = document.getElementById('detail-prev-btn');
+        var nextBtn = document.getElementById('detail-next-btn');
+        var prevLabel = document.getElementById('detail-prev-label');
+        var nextLabel = document.getElementById('detail-next-label');
+        if (list.length <= 1 || idx < 0) {
+          prevBtn.disabled = true;
+          nextBtn.disabled = true;
+          prevLabel.textContent = '이전 없음';
+          nextLabel.textContent = '다음 없음';
+        } else {
+          prevBtn.disabled = false;
+          nextBtn.disabled = false;
+          prevLabel.textContent = list[(idx - 1 + list.length) % list.length].name;
+          nextLabel.textContent = list[(idx + 1) % list.length].name;
+        }
+
+        var swipeArea = document.getElementById('detail-swipe-area');
+        if (swipeArea) swipeArea.scrollTop = 0;
+
+        document.getElementById('detail-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function stepDetail(delta) {
+        var list = currentFilteredList.length ? currentFilteredList : rosterList;
+        if (list.length <= 1 || !activeDetailId) return;
+        var idx = list.findIndex(function (x) { return x.id === activeDetailId; });
+        if (idx < 0) return;
+        openDetailModal(list[(idx + delta + list.length) % list.length].id);
+      }
+
+      function closeDetailModal() {
+        cancelDeleteConfirm();
+        document.getElementById('detail-modal').classList.add('hidden');
+        activeDetailId = null;
+        document.body.style.overflow = '';
+      }
+
+      // ---------- 모달 2: 등록 / 수정 ----------
+      function renderPresets() {
+        var wrap = document.getElementById('reg-preset-swatches');
+        if (!wrap) return;
+        wrap.innerHTML = defaultCharacters.map(function (c, i) {
+          return '<button type="button" data-preset-idx="' + i + '" title="' + escapeHtml(c.colorName + ' ' + c.accentColor) + '" aria-label="' + escapeHtml(c.colorName) + '" ' +
+            'class="w-7 h-7 rounded-[4px] hover:scale-110 transition" style="' + getSwatchStyle(c.accentColor, c.colorEffect) + '"></button>';
+        }).join('');
+      }
+
+      function applyPreset(idx) {
+        var p = defaultCharacters[idx];
+        if (!p) return;
+        document.getElementById('reg-color-name').value = p.colorName;
+        document.getElementById('reg-accent').value = p.accentColor;
+        document.getElementById('reg-accent-hex').value = p.accentColor;
+        document.getElementById('reg-color-effect').value = p.colorEffect || 'none';
+      }
+
+      function showPortraitPreview(src, label) {
+        var wrap = document.getElementById('reg-preview-wrap');
+        var img = document.getElementById('reg-preview-img');
+        var status = document.getElementById('reg-file-status');
+        if (!src) {
+          wrap.classList.add('hidden');
+          img.removeAttribute('src');
+          return;
+        }
+        img.src = src;
+        status.textContent = label || '이미지 미리보기';
+        wrap.classList.remove('hidden');
+      }
+
+      function openRegisterModal(charToEdit) {
+        editingCharId = charToEdit ? charToEdit.id : null;
+        uploadedPortraitDataUrl = '';
+        removeExistingPortrait = false;
+        document.getElementById('register-form').reset();
+
+        if (charToEdit) {
+          document.getElementById('register-modal-sub').textContent = 'AMEND RECORD';
+          document.getElementById('register-modal-title').textContent = '인물 정보 수정';
+          document.getElementById('reg-submit-btn').textContent = '변경 사항 저장';
+          document.getElementById('reg-name').value = charToEdit.name || '';
+          document.getElementById('reg-en-name').value = charToEdit.enName || '';
+          document.getElementById('reg-epithet').value = charToEdit.epithet || '';
+          document.getElementById('reg-owner').value = charToEdit.owner || '';
+          document.getElementById('reg-faction').value = charToEdit.faction || '칠죄종';
+          document.getElementById('reg-region').value = charToEdit.region || '중앙 직할령';
+          document.getElementById('reg-color-name').value = charToEdit.colorName || '';
+          var hx = normalizeHex(charToEdit.accentColor, '#005950');
+          document.getElementById('reg-accent').value = hx;
+          document.getElementById('reg-accent-hex').value = hx;
+          document.getElementById('reg-color-effect').value = charToEdit.colorEffect || 'none';
+          document.getElementById('reg-quote').value = charToEdit.quote || '';
+          document.getElementById('reg-lore').value = charToEdit.lore || '';
+          if (charToEdit.imageUrl && charToEdit.imageUrl.indexOf('data:') !== 0) {
+            document.getElementById('reg-image-url').value = charToEdit.imageUrl;
+          }
+          showPortraitPreview(charToEdit.imageUrl || '', '현재 등록된 초상화');
+        } else {
+          document.getElementById('register-modal-sub').textContent = 'INSCRIBE NEW STAR';
+          document.getElementById('register-modal-title').textContent = '새 별의 기록 등록';
+          document.getElementById('reg-submit-btn').textContent = '명부에 각인';
+          applyPreset(0);
+          showPortraitPreview('', '');
+        }
+
+        document.getElementById('register-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeRegisterModal() {
+        editingCharId = null;
+        document.getElementById('register-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      // ---------- 배경 불씨 파티클 ----------
+      function initEmbers() {
+        var canvas = document.getElementById('ember-canvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        var w = canvas.width = window.innerWidth;
+        var h = canvas.height = window.innerHeight;
+        window.addEventListener('resize', function () {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        });
+        var count = w < 640 ? 22 : 45;
+        var parts = Array.from({ length: count }, function () {
+          return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.8 + 0.5,
+            vy: -(Math.random() * 0.45 + 0.15),
+            vx: (Math.random() - 0.5) * 0.25,
+            a: Math.random() * 0.65 + 0.2,
+            gold: Math.random() > 0.25
+          };
+        });
+        function tick() {
+          ctx.clearRect(0, 0, w, h);
+          for (var i = 0; i < parts.length; i++) {
+            var p = parts[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+            if (p.x < -10) p.x = w + 10;
+            if (p.x > w + 10) p.x = -10;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.gold
+              ? 'rgba(200,168,107,' + p.a + ')'
+              : 'rgba(158,42,59,' + (p.a * 0.8) + ')';
+            ctx.fill();
+          }
+          requestAnimationFrame(tick);
+        }
+        tick();
+      }
+
+      // ---------- 이벤트 바인딩 ----------
+      function bindEvents() {
+        // 상단 브랜드 & 4개 탭
+        document.getElementById('brand-home-btn').addEventListener('click', function () {
+          navigateTo('sanctuary');
+        });
+        document.querySelectorAll('.nav-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            navigateTo(btn.getAttribute('data-nav'));
+          });
+        });
+
+        // 성역 포털 카드
+        document.querySelectorAll('.portal-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            navigateTo(card.getAttribute('data-portal'));
+          });
+        });
+
+        // 로고 / 지도 교체
+        var logoUploadInput = document.getElementById('logo-upload-input');
+        if (logoUploadInput) {
+          logoUploadInput.addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              var img = document.getElementById('custom-logo-img');
+              var svg = document.getElementById('default-crest-svg');
+              img.src = ev.target.result;
+              img.classList.remove('hidden');
+              svg.classList.add('hidden');
+              showBossBanner('합작 로고 이미지가 교체되었습니다', 'CREST UPDATED');
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        var mapUploadInput = document.getElementById('map-upload-input');
+        if (mapUploadInput) {
+          mapUploadInput.addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              var img = document.getElementById('custom-map-img');
+              var svg = document.getElementById('default-map-svg');
+              img.src = ev.target.result;
+              img.classList.remove('hidden');
+              svg.classList.add('hidden');
+              showBossBanner('8대륙 지도 이미지가 교체되었습니다', 'ATLAS UPDATED');
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        document.getElementById('playlist-items').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-track-select]');
+          if (!btn) return;
+          currentTrackIdx = Number(btn.getAttribute('data-track-select')) || 0;
+          playTrack();
+        });
+
+        document.getElementById('playlist-items').addEventListener('change', function (e) {
+          var input = e.target.closest('[data-track-upload]');
+          if (!input || !input.files || !input.files[0]) return;
+          var idx = Number(input.getAttribute('data-track-upload'));
+          try {
+            tracks[idx].src = URL.createObjectURL(input.files[0]);
+            tracks[idx].fileName = input.files[0].name;
+            renderPlaylist();
+            showBossBanner(tracks[idx].title + ' 음원이 연결되었습니다', 'AUDIO LOADED');
+            if (currentTrackIdx === idx && isBgmPlaying) playTrack();
+          } catch (err) {}
+        });
+
+        var audioEl = document.getElementById('audio-player');
+        audioEl.addEventListener('ended', function () { stepTrack(1); });
+        audioEl.addEventListener('error', function () { if (isBgmPlaying) startSynth(currentTrackIdx); });
+
+        // BGM 주크박스 컨트롤 버튼 이벤트
+        var bgmToggleBtn = document.getElementById('bgm-toggle-btn');
+        if (bgmToggleBtn) bgmToggleBtn.addEventListener('click', toggleBgm);
+
+        var bgmPrevBtn = document.getElementById('bgm-prev-btn');
+        if (bgmPrevBtn) bgmPrevBtn.addEventListener('click', function () { stepTrack(-1); });
+
+        var bgmNextBtn = document.getElementById('bgm-next-btn');
+        if (bgmNextBtn) bgmNextBtn.addEventListener('click', function () { stepTrack(1); });
+
+        var playlistToggleBtn = document.getElementById('playlist-toggle-btn');
+        if (playlistToggleBtn) {
+          playlistToggleBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var dd = document.getElementById('playlist-dropdown');
+            if (dd) dd.classList.toggle('hidden');
+          });
+        }
+
+        var ddPrevBtn = document.getElementById('dropdown-prev-btn');
+        if (ddPrevBtn) ddPrevBtn.addEventListener('click', function () { stepTrack(-1); });
+
+        var ddPlayBtn = document.getElementById('dropdown-play-btn');
+        if (ddPlayBtn) ddPlayBtn.addEventListener('click', toggleBgm);
+
+        var ddNextBtn = document.getElementById('dropdown-next-btn');
+        if (ddNextBtn) ddNextBtn.addEventListener('click', function () { stepTrack(1); });
+
+        // 성전 서브 탭
+        document.querySelectorAll('.codex-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            switchCodexTab(btn.getAttribute('data-codex'));
+          });
+        });
+
+        // 판도 핀 & 빠른 버튼
+        document.querySelectorAll('.region-pin').forEach(function (pin) {
+          pin.addEventListener('click', function () {
+            selectRegion(pin.getAttribute('data-pin'));
+          });
+        });
+        document.querySelectorAll('.region-quick-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectRegion(btn.getAttribute('data-region-btn'));
+          });
+        });
+        document.getElementById('atlas-filter-btn').addEventListener('click', function () {
+          navigateTo('roster');
+          currentSearchQuery = '';
+          var input = document.getElementById('roster-search-input');
+          if (input) input.value = '';
+          var clr = document.getElementById('roster-search-clear');
+          if (clr) clr.classList.add('hidden');
+          setFactionFilter('ALL');
+          setRegionFilter(selectedAtlasRegion);
+        });
+
+        // 명부 컨트롤
+        var openRegBtn = document.getElementById('open-register-btn');
+        if (openRegBtn) {
+          openRegBtn.addEventListener('click', function () {
+            openRegisterModal(null);
+          });
+        }
+
+        document.getElementById('roster-search-input').addEventListener('input', function (e) {
+          currentSearchQuery = e.target.value || '';
+          document.getElementById('roster-search-clear').classList.toggle('hidden', !currentSearchQuery.trim());
+          renderRoster();
+        });
+
+        document.getElementById('roster-search-clear').addEventListener('click', function () {
+          currentSearchQuery = '';
+          document.getElementById('roster-search-input').value = '';
+          this.classList.add('hidden');
+          renderRoster();
+        });
+
+        document.getElementById('roster-reset-filters-btn').addEventListener('click', resetFilters);
+
+        document.querySelectorAll('.view-mode-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setViewMode(btn.getAttribute('data-view-mode'));
+          });
+        });
+
+        document.querySelectorAll('.faction-filter-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setFactionFilter(btn.getAttribute('data-faction-filter'));
+          });
+        });
+
+        document.querySelectorAll('.region-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            setRegionFilter(chip.getAttribute('data-region-chip'));
+          });
+        });
+
+        // 명부 카드/목록 클릭 이벤트 위임
+        document.getElementById('roster-container').addEventListener('click', function (e) {
+          var resetBtn = e.target.closest('[data-action="reset-filters"]');
+          if (resetBtn) {
+            resetFilters();
+            return;
+          }
+          var card = e.target.closest('[data-char-id]');
+          if (card) {
+            openDetailModal(card.getAttribute('data-char-id'));
+          }
+        });
+
+        // 상세 모달 이벤트
+        var detailModal = document.getElementById('detail-modal');
+        detailModal.addEventListener('click', function (e) {
+          if (e.target === detailModal) closeDetailModal();
+        });
+        document.getElementById('detail-close-btn').addEventListener('click', closeDetailModal);
+        document.getElementById('detail-prev-btn').addEventListener('click', function () { stepDetail(-1); });
+        document.getElementById('detail-next-btn').addEventListener('click', function () { stepDetail(1); });
+
+        document.getElementById('detail-quick-jump').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-jump-id]');
+          if (btn) openDetailModal(btn.getAttribute('data-jump-id'));
+        });
+
+        document.getElementById('detail-atlas-btn').addEventListener('click', function () {
+          var c = rosterList.find(function (x) { return x.id === activeDetailId; });
+          if (!c) return;
+          closeDetailModal();
+          navigateTo('atlas');
+          selectRegion(c.region);
+        });
+
+        var detailEditBtn = document.getElementById('detail-edit-btn');
+        if (detailEditBtn) {
+          detailEditBtn.addEventListener('click', function () {
+            var c = rosterList.find(function (x) { return x.id === activeDetailId; });
+            if (!c) return;
+            closeDetailModal();
+            openRegisterModal(c);
+          });
+        }
+
+        var detailDeleteBtn = document.getElementById('detail-delete-btn');
+        if (detailDeleteBtn) {
+          detailDeleteBtn.addEventListener('click', function () {
+            this.classList.add('hidden');
+            var box = document.getElementById('detail-delete-confirm');
+            if (box) {
+              box.classList.remove('hidden');
+              box.classList.add('flex');
+            }
+          });
+        }
+        var detailDeleteNo = document.getElementById('detail-delete-confirm-no');
+        if (detailDeleteNo) {
+          detailDeleteNo.addEventListener('click', cancelDeleteConfirm);
+        }
+        var detailDeleteYes = document.getElementById('detail-delete-confirm-yes');
+        if (detailDeleteYes) {
+          detailDeleteYes.addEventListener('click', function () {
+            if (!activeDetailId) return;
+            rosterList = rosterList.filter(function (x) { return x.id !== activeDetailId; });
+            saveRoster();
+            closeDetailModal();
+            renderRoster();
+            showBossBanner('기록이 명부에서 소거되었습니다', 'RECORD ERASED');
+          });
+        }
+
+        // 상세 모달 좌우 스와이프 제스처
+        var swipeArea = document.getElementById('detail-swipe-area');
+        var sx = 0, sy = 0, swiping = false;
+        if (swipeArea) {
+          swipeArea.addEventListener('touchstart', function (e) {
+            if (!e.touches || e.touches.length !== 1) return;
+            sx = e.touches[0].clientX;
+            sy = e.touches[0].clientY;
+            swiping = true;
+          }, { passive: true });
+          swipeArea.addEventListener('touchend', function (e) {
+            if (!swiping || !e.changedTouches || e.changedTouches.length !== 1) return;
+            swiping = false;
+            var dx = e.changedTouches[0].clientX - sx;
+            var dy = e.changedTouches[0].clientY - sy;
+            if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+              stepDetail(dx < 0 ? 1 : -1);
+            }
+          }, { passive: true });
+        }
+
+        // 등록/수정 모달 이벤트
+        var regModal = document.getElementById('register-modal');
+        regModal.addEventListener('click', function (e) {
+          if (e.target === regModal) closeRegisterModal();
+        });
+        document.getElementById('register-close-btn').addEventListener('click', closeRegisterModal);
+        document.getElementById('reg-cancel-btn').addEventListener('click', closeRegisterModal);
+
+        document.getElementById('reg-accent').addEventListener('input', function (e) {
+          document.getElementById('reg-accent-hex').value = e.target.value.toUpperCase();
+        });
+        document.getElementById('reg-accent-hex').addEventListener('input', function (e) {
+          var v = e.target.value.trim();
+          if (/^#[0-9a-fA-F]{6}$/.test(v)) document.getElementById('reg-accent').value = v;
+        });
+
+        document.getElementById('reg-preset-swatches').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-preset-idx]');
+          if (btn) applyPreset(Number(btn.getAttribute('data-preset-idx')));
+        });
+
+        document.getElementById('reg-image-file').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var maxDim = 720;
+              var w = img.width, h = img.height;
+              if (w > maxDim || h > maxDim) {
+                var sc = Math.min(maxDim / w, maxDim / h);
+                w = Math.round(w * sc);
+                h = Math.round(h * sc);
+              }
+              var cv = document.createElement('canvas');
+              cv.width = w;
+              cv.height = h;
+              cv.getContext('2d').drawImage(img, 0, 0, w, h);
+              uploadedPortraitDataUrl = cv.toDataURL('image/jpeg', 0.85);
+              removeExistingPortrait = false;
+              document.getElementById('reg-image-url').value = '';
+              showPortraitPreview(uploadedPortraitDataUrl, '선택됨: ' + file.name);
+            };
+            img.onerror = function () {
+              uploadedPortraitDataUrl = ev.target.result;
+              removeExistingPortrait = false;
+              showPortraitPreview(uploadedPortraitDataUrl, '선택됨: ' + file.name);
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById('reg-image-url').addEventListener('input', function (e) {
+          var v = e.target.value.trim();
+          if (v) {
+            uploadedPortraitDataUrl = '';
+            removeExistingPortrait = false;
+            showPortraitPreview(v, 'URL 이미지 미리보기');
+          } else if (!uploadedPortraitDataUrl) {
+            showPortraitPreview('', '');
+          }
+        });
+
+        document.getElementById('reg-clear-img-btn').addEventListener('click', function () {
+          uploadedPortraitDataUrl = '';
+          removeExistingPortrait = true;
+          document.getElementById('reg-image-file').value = '';
+          document.getElementById('reg-image-url').value = '';
+          showPortraitPreview('', '');
+        });
+
+        document.getElementById('register-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('reg-name').value.trim();
+          if (!name) return;
+          var enName = document.getElementById('reg-en-name').value.trim();
+          var epithet = document.getElementById('reg-epithet').value.trim();
+          var owner = document.getElementById('reg-owner').value.trim();
+          var faction = document.getElementById('reg-faction').value;
+          var region = document.getElementById('reg-region').value;
+          var colorName = document.getElementById('reg-color-name').value.trim() || '커스텀';
+          var accentColor = normalizeHex(document.getElementById('reg-accent-hex').value, document.getElementById('reg-accent').value);
+          var colorEffect = document.getElementById('reg-color-effect').value || 'none';
+          var urlVal = document.getElementById('reg-image-url').value.trim();
+          var quote = document.getElementById('reg-quote').value.trim();
+          var lore = document.getElementById('reg-lore').value.trim() || '등록된 상세 서사가 없습니다.';
+
+          if (editingCharId) {
+            var idx = rosterList.findIndex(function (x) { return x.id === editingCharId; });
+            if (idx >= 0) {
+              var prev = rosterList[idx];
+              var finalImg = uploadedPortraitDataUrl
+                ? uploadedPortraitDataUrl
+                : (urlVal ? urlVal : (removeExistingPortrait ? '' : prev.imageUrl));
+              rosterList[idx] = Object.assign({}, prev, {
+                name: name, enName: enName, epithet: epithet, owner: owner,
+                faction: faction, region: region,
+                colorName: colorName, accentColor: accentColor, colorEffect: colorEffect,
+                imageUrl: finalImg, quote: quote, lore: lore
+              });
+              saveRoster();
+              var updatedId = editingCharId;
+              closeRegisterModal();
+              renderRoster();
+              openDetailModal(updatedId);
+              showBossBanner(name + ' — 기록이 갱신되었습니다', 'RECORD UPDATED');
+            }
+            return;
+          }
+
+          var newStar = {
+            id: 'star-' + Date.now(),
+            name: name, enName: enName, epithet: epithet, owner: owner,
+            faction: faction, region: region,
+            colorName: colorName, accentColor: accentColor, colorEffect: colorEffect,
+            imageUrl: uploadedPortraitDataUrl || urlVal, quote: quote, lore: lore
+          };
+          rosterList.push(newStar);
+          saveRoster();
+          closeRegisterModal();
+          renderRoster();
+          showBossBanner(name + ' — 명부에 각인되었습니다', 'NEW STAR INSCRIBED');
+        });
+
+        // 전역 클릭 (악보집 외부 클릭 시 닫기)
+        document.addEventListener('click', function (e) {
+          var wrap = document.getElementById('bgm-control-wrap');
+          var dd = document.getElementById('playlist-dropdown');
+          if (wrap && dd && !dd.classList.contains('hidden') && !wrap.contains(e.target)) {
+            closePlaylistDropdown();
+          }
+        });
+
+        // 전역 키보드 단축키
+        document.addEventListener('keydown', function (e) {
+          var dOpen = !document.getElementById('detail-modal').classList.contains('hidden');
+          var rOpen = !document.getElementById('register-modal').classList.contains('hidden');
+          if (e.key === 'Escape') {
+            if (rOpen) closeRegisterModal();
+            else if (dOpen) closeDetailModal();
+            else closePlaylistDropdown();
+          } else if (dOpen && !rOpen) {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); stepDetail(-1); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); stepDetail(1); }
+          }
+        });
+      }
+
+      // ---------- 초기화 ----------
+      function init() {
+        loadViewMode();
+        loadRoster();
+        renderPresets();
+        renderPlaylist();
+        selectRegion('중앙 직할령');
+        renderRoster();
+        bindEvents();
+        initEmbers();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
